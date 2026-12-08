@@ -5,7 +5,7 @@ export const siteConfig = {
   description:
     "TCLG is a premier travel, event and sports management company from Eastern India — corporate events, MICE travel, destination weddings, sports hospitality and more.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.tclgindia.com",
-  inquiryPhone: "+990-737 621 432",
+  inquiryPhone: "+91 98755-37688",
   phones: ["+91 98755-37688", "+91 98043 48745"],
   email: "info@tclgindia.com",
   website: "www.tclgindia.com",
