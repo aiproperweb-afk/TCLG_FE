@@ -1,0 +1,278 @@
+/* The page editor: its toolbar, and the controls placed inside Puck's panels. */
+.editor {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+}
+
+.workspace {
+  flex: 1;
+  min-height: 0;
+}
+
+.loading {
+  padding: 24px;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  padding: 8px 16px;
+  color: var(--color-white);
+  background: var(--color-ink);
+}
+
+.editor .toolbar h1 {
+  font-size: 1rem;
+}
+
+.toolbar button,
+.toolbar select,
+.toolbar > a {
+  padding: 5px 12px;
+  border: 1px solid var(--color-grey-600);
+  border-radius: var(--radius-sm);
+  color: var(--color-white);
+  background: var(--color-graphite);
+}
+
+.toolbar button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.toolbar .publish {
+  border-color: var(--color-brand-dark);
+  background: var(--color-brand-dark);
+}
+
+.status {
+  flex: 1 1 160px;
+  color: var(--color-grey-200);
+}
+
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-xs);
+  color: var(--color-ink);
+  background: var(--color-blue-soft);
+}
+
+.inline {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.preview {
+  padding: 6px 14px;
+  border: 1px solid var(--color-grey-300);
+  border-radius: var(--radius-sm);
+  background: var(--color-white);
+  font-size: var(--text-sm);
+}
+
+.preview[aria-pressed='true'] {
+  color: var(--color-white);
+  background: var(--color-blue-link);
+}
+
+.input {
+  width: 100%;
+  min-width: 0;
+  padding: 6px 8px;
+  border: 1px solid var(--color-grey-300);
+  border-radius: 4px;
+  font-size: var(--text-sm);
+  color: var(--color-ink);
+  background: var(--color-white);
+}
+
+textarea.input {
+  resize: vertical;
+}
+
+.input[aria-invalid='true'] {
+  border-color: var(--color-brand-dark);
+}
+
+.swatch {
+  flex: none;
+  width: 34px;
+  height: 32px;
+  padding: 0;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.row > .input {
+  flex: 1 1 90px;
+  width: auto;
+}
+
+.button,
+.danger {
+  padding: 5px 10px;
+  border: 1px solid var(--color-grey-300);
+  border-radius: 4px;
+  font-size: var(--text-xs);
+  background: var(--color-white);
+}
+
+.danger {
+  color: var(--color-red-900);
+  border-color: var(--color-red-900);
+}
+
+.button:disabled,
+.danger:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.media {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.media img {
+  width: 100%;
+  max-height: 110px;
+  background: var(--color-grey-100);
+}
+
+.styleEditor,
+.inspector {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: var(--text-sm);
+}
+
+.inspector {
+  padding: 16px;
+}
+
+.editor .inspector h2 {
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.editor .inspector h3 {
+  margin-top: 6px;
+  font-size: var(--text-sm);
+}
+
+.navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.navigation li button {
+  width: 100%;
+  padding: 4px 0;
+  color: var(--color-blue-link);
+  text-align: left;
+}
+
+.tabs {
+  display: flex;
+  gap: 4px;
+}
+
+.tabs button {
+  flex: 1;
+  padding: 5px;
+  border: 1px solid var(--color-grey-300);
+  border-radius: 4px;
+  font-size: var(--text-xs);
+  text-transform: capitalize;
+  background: var(--color-white);
+}
+
+.tabs button[aria-pressed='true'] {
+  color: var(--color-white);
+  border-color: var(--color-blue-link);
+  background: var(--color-blue-link);
+}
+
+.group {
+  min-width: 0;
+  padding: 8px;
+  border: 1px solid var(--color-grey-200);
+  border-radius: 4px;
+}
+
+.group summary {
+  cursor: pointer;
+  font-weight: var(--weight-medium);
+}
+
+.control {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 8px;
+  font-size: var(--text-xs);
+}
+
+.hint {
+  font-size: var(--text-xs);
+  color: var(--color-grey-500);
+}
+
+.error {
+  font-size: var(--text-xs);
+  color: var(--color-red-900);
+}
+
+.version {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 8px;
+  padding: 10px;
+  border-radius: var(--radius-sm);
+  background: var(--color-white);
+}
+
+.version div {
+  flex: 1 1 240px;
+}
+
+.version button {
+  padding: 5px 10px;
+  border: 1px solid var(--color-grey-300);
+  border-radius: 4px;
+}
+
+.version button:disabled {
+  opacity: 0.45;
+}
+
+.versionPreview {
+  max-height: 50vh;
+  overflow: auto;
+  border: 1px solid var(--color-grey-300);
+  background: var(--color-white);
+  zoom: 0.6;
+}
+
+/* The preview must be readable even while the site's entrance animations are pending. */
+.versionPreview [data-motion],
+.versionPreview [data-intro] {
+  visibility: visible;
+}

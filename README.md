@@ -1,36 +1,109 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# TCLG — Event & Sport Management (Frontend)
 
-## Getting Started
+Next.js 15 (App Router) + TypeScript + Tailwind CSS v4 implementation of the **TCLG New December 2026** Figma design.
 
-First, run the development server:
+## Getting started
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local
+npm run dev     # http://localhost:3000
+npm run build && npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Pages
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Route | Figma frame |
+| --- | --- |
+| `/` | Homepage |
+| `/about` | About-Us |
+| `/events` | Our-Events |
+| `/contact` | Contact |
+| `/services/corporate-events` | Corporate-Events |
+| `/services/mice-travel` | Service-MICE-Travel |
+| `/services/luxury-travel` | Luxury travel (unnamed frame) |
+| `/services/sports` | TCLG Sport Company Profile |
+| `/services/destination-wedding` | Service-Destination-Wedding |
+| `/services/concerts-signature-events` | Service-Concert-&-Signature-Event |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Structure
 
-## Learn More
+```
+public/            images (WebP, optimized from Figma), icons, fonts, videos
+src/
+  app/
+    (main)/        pages that share Navbar + Footer (layout.tsx)
+    api/contact/   contact form route handler (validates with zod; stub for CRM/email)
+    layout.tsx     root layout, fonts, metadata
+    loading.tsx · error.tsx · not-found.tsx · globals.css (design tokens)
+  components/
+    ui/            primitives (Button, SectionHeading, ArrowButton)
+    common/        reusable blocks (PageHero, ContactSection, Carousel, StackedImage, DarkPanel, …)
+    layout/        Navbar (with mega menu + mobile menu), Footer
+    sections/      page-specific sections (home, about, events, contact, services)
+  config/          site info, fonts
+  constants/       routes, navigation, page content data
+  hooks/           useCarousel
+  lib/             utils (cn)
+  schemas/         zod schemas
+  services/        api client + contact service
+  types/           shared content types
+```
 
-To learn more about Next.js, take a look at the following resources:
+Design tokens (brand green `#63ab45`, Marcellus / DM Sans / Figtree, etc.) live in `src/app/globals.css` under `@theme`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Admin panel
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Route | What it is |
+| --- | --- |
+| `/admin/login` | Admin sign-in page |
+| `/admin` | Dashboard, shown only to signed-in admins (otherwise redirects to login) |
+| `/admin/pages` | CMS pages: status, last modified, Edit, View live, create custom pages |
+| `/admin/pages/[id]/edit` | Visual page editor (full screen) |
+| `/admin/media` | Media library (uploads stored by the backend) |
 
-## Deploy on Vercel
+The admin panel talks to the Express backend in `D:\TGLG_BE`. Set `NEXT_PUBLIC_BACKEND_URL` (default `http://localhost:5000/api/v1`) and run both apps:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+cd D:\TGLG_BE && npm run dev     # API on :5000
+cd D:\TGLG\frontend && npm run dev   # site on :3000
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The session lives in httpOnly cookies set by the API. Requests use `credentials: "include"`, and a 401 triggers one silent token refresh.
+
+Code locations:
+- `src/services/auth.service.ts`: API calls
+- `src/context/AuthContext.tsx`: session state
+- `src/features/auth/`: login form, route guard, header, overview
+
+## Visual CMS
+
+Every public page is a CMS document (open-source `@puckeditor/core`, no Puck Cloud or AI plugins).
+Until a page is published, the site renders its **built-in content** through the same blocks the
+editor uses, so editing starts from exactly what visitors see.
+
+- **Sections**: each existing site section takes a `content` prop with exported defaults
+  (e.g. `homeHeroContent`). They are registered in `src/components/cms/sections/` and placed as
+  "Website section" blocks. Built-in pages are listed in `src/components/cms/defaults/`.
+- **Blocks**: layout (Section, Grid, Flex, Card, Spacer, Divider) and content (Heading, Paragraph,
+  Rich text, List, Image, Icon, Button) in `src/components/cms/blocks/`. New composite sections:
+  call to action, FAQ, testimonials, intro text, contact form + details.
+- **Editor**: select any block or element inside a section, inline-edit text, drag to reorder,
+  resize with the mouse, per-breakpoint styles (desktop/tablet/mobile), undo/redo, preview,
+  save draft, discard, publish, unpublish, version history with rollback.
+- **Global header/footer**: pages `/_global/header` and `/_global/footer`.
+- **Custom pages**: created in `/admin/pages`, served by `src/app/(main)/[...slug]` once published.
+- **Media**: uploads are stored as `media:<id>` and served via `/cms-media/[id]`.
+- **Icons**: names in `src/lib/cms/icons.ts` must match `ICON_NAMES` in the backend's
+  `src/validators/cmsValues.schema.js`.
+
+Published content is cached for 5 seconds (`CMS_REVALIDATE_SECONDS`). `CMS_API_URL` lets the
+Next.js server reach the API on a different address than the browser.
+
+Checks:
+
+```bash
+npm run typecheck
+npm run lint
+npm run check:cms    # every built-in page and section default passes the backend validator
+```

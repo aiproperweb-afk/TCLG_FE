@@ -1,26 +1,89 @@
 @import "tailwindcss";
+@import "../styles/cms/tokens.css";
+
+/* Design tokens extracted from the TCLG Figma file */
+@theme static {
+  --color-brand: #63ab45;
+  --color-brand-dark: #4f8f35;
+  --color-brand-ink: #273d08;
+  --color-ink: #170e0b;
+  --color-ink-soft: #281d1b;
+  --color-plum: #3e2d46;
+  --color-plum-soft: #281b24;
+  --color-night: #1d1d20;
+  --color-charcoal: #2b2b2b;
+  --color-sand: #f3f1ef;
+  --color-mist: #f7f8fa;
+  --color-field: rgb(237 237 237 / 0.8);
+  --color-muted: #868686;
+  --color-line: #c0c0c0;
+
+  --font-display: var(--font-marcellus), "Times New Roman", serif;
+  --font-sans: var(--font-dm-sans), system-ui, sans-serif;
+  --font-figtree: var(--font-figtree-var), system-ui, sans-serif;
+
+  --radius-card: 10px;
+  --radius-panel: 24px;
+}
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: var(--color-ink);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+@layer components {
+  .container-site {
+    width: 100%;
+    max-width: 1296px;
+    margin-inline: auto;
+    padding-inline: 16px;
+  }
+  @media (min-width: 768px) {
+    .container-site {
+      padding-inline: 24px;
+    }
+  }
+  .container-wide {
+    width: 100%;
+    max-width: 1394px;
+    margin-inline: auto;
+    padding-inline: 16px;
+  }
+  @media (min-width: 768px) {
+    .container-wide {
+      padding-inline: 24px;
+    }
+  }
+  .heading-xl {
+    font-family: var(--font-display);
+    font-size: clamp(2.25rem, 4.5vw, 4rem);
+    line-height: 1.15;
+  }
+  .heading-lg {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3.4vw, 3rem);
+    line-height: 1.1;
+  }
+  .heading-md {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 2.2vw, 1.75rem);
+    line-height: 1.2;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
 }

@@ -1,0 +1,47 @@
+/*
+ * Variables used by the CMS stylesheets (admin, editor and native blocks), mapped
+ * onto the TCLG palette. Brand colours (--color-brand, --color-ink, --color-plum …)
+ * come from the @theme block in globals.css.
+ */
+:root {
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-text: var(--color-ink);
+  --color-graphite: #3a3a3d;
+  --color-grey-100: #f3f4f6;
+  --color-grey-200: #e5e7eb;
+  --color-grey-300: #d1d5db;
+  --color-grey-400: #9ca3af;
+  --color-grey-500: #6b7280;
+  --color-grey-600: #4b5563;
+  --color-red-600: #dc2626;
+  --color-red-900: #7f1d1d;
+  --color-blue-link: #2563eb;
+  --color-blue-soft: #eef6ea;
+  --color-pink-soft: #f6efe9;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-h4: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --text-h2: clamp(2rem, 1.6rem + 1.6vw, 3rem);
+  --text-title: clamp(2.25rem, 1.7rem + 2.2vw, 3.75rem);
+  --text-hero: clamp(2.5rem, 1.8rem + 3vw, 4.5rem);
+  --weight-medium: 500;
+
+  --radius-sm: 7px;
+  --radius-md: 10px;
+  --radius-pill: 999px;
+  --shadow-card: 0 10px 30px rgb(23 14 11 / 10%);
+
+  --container-width: 1296px;
+  --container-wide: 1394px;
+  --gutter: 16px;
+  --grid-gap: 24px;
+  --section-space: clamp(56px, 4rem + 2vw, 96px);
+}
+
+@media (min-width: 768px) {
+  :root {
+    --gutter: 24px;
+  }
+}
