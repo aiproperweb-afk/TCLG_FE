@@ -62,14 +62,14 @@ Design tokens (brand green `#63ab45`, Marcellus / DM Sans / Figtree, etc.) live 
 | `/admin/pages/[id]/edit` | Visual page editor (full screen) |
 | `/admin/media` | Media library (uploads stored by the backend) |
 
-The admin panel talks to the Express backend in `D:\TGLG_BE`. Set `NEXT_PUBLIC_BACKEND_URL` (default `http://localhost:5000/api/v1`) and run both apps:
+The admin panel and CMS talk to the TCLG API (repo `TCLG_BE`), deployed at `https://api.tclgindia.com/api/v1` — the default. To work against a local backend instead, set `NEXT_PUBLIC_BACKEND_URL=http://localhost:5000/api/v1` and run both apps:
 
 ```bash
 cd D:\TGLG_BE && npm run dev     # API on :5000
 cd D:\TGLG\frontend && npm run dev   # site on :3000
 ```
 
-The session lives in httpOnly cookies set by the API. Requests use `credentials: "include"`, and a 401 triggers one silent token refresh.
+The session lives in httpOnly cookies set by the API (`SameSite=Strict` in production, so the deployed site must be served from a `tclgindia.com` domain, and that origin must be listed in the API's `CORS_ORIGIN`). Requests use `credentials: "include"`, and a 401 triggers one silent token refresh.
 
 Code locations:
 - `src/services/auth.service.ts`: API calls

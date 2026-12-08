@@ -1,7 +1,8 @@
+import { ENV } from "@/config/env.config";
 import type { AdminUser, BackendResponse } from "@/types/auth";
 import { ApiError } from "./api";
 
-const BACKEND = process.env.NEXT_PUBLIC_BACKEND_URL ?? "http://localhost:5000/api/v1";
+const BACKEND = ENV.backendUrl;
 
 /**
  * Fetch against the Express backend. Auth lives in httpOnly cookies, so every request
