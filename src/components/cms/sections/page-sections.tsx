@@ -14,7 +14,8 @@ import {
 import { Achievements, achievementsContent } from '@/components/sections/home/Achievements';
 import { BrandAmbassador, brandAmbassadorContent } from '@/components/sections/home/BrandAmbassador';
 import { CoreServices, coreServicesContent } from '@/components/sections/home/CoreServices';
-import { HomeHero, homeHeroContent } from '@/components/sections/home/HomeHero';
+import { HomeHero } from '@/components/sections/home/HomeHero';
+import { homeHeroContent } from '@/content/home/hero.content';
 import { TopDestinations, topDestinationsContent } from '@/components/sections/home/TopDestinations';
 import { UpcomingEvents, upcomingEventsContent } from '@/components/sections/home/UpcomingEvents';
 import {

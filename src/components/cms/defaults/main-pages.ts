@@ -11,7 +11,7 @@ import { eventGalleryContent } from '@/content/events/gallery.content';
 import { achievementsContent } from '@/components/sections/home/Achievements';
 import { brandAmbassadorContent } from '@/components/sections/home/BrandAmbassador';
 import { coreServicesContent } from '@/components/sections/home/CoreServices';
-import { homeHeroContent } from '@/components/sections/home/HomeHero';
+import { homeHeroContent } from '@/content/home/hero.content';
 import { topDestinationsContent } from '@/components/sections/home/TopDestinations';
 import { upcomingEventsContent } from '@/components/sections/home/UpcomingEvents';
 import { contactPanelContent, introTextContent } from '@/components/sections/shared/ContentSections';
