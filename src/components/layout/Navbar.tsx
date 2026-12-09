@@ -205,10 +205,10 @@ function MegaMenu({ content, open, onNavigate }: { content: HeaderContent; open:
         <div>
           <p className="mb-5 font-display text-xl text-plum">{content.servicesLabel}</p>
           <ul className="grid grid-cols-2 gap-x-6 gap-y-4">
-            {content.services.map(({ title, description, href, icon }) => {
+            {content.services.map(({ title, description, href, icon }, i) => {
               const Icon = iconFor(icon);
               return (
-              <li key={href}>
+              <li key={href} className={open ? "mega-item" : undefined} style={{ "--i": `${i * 50}ms` } as React.CSSProperties}>
                 <Link
                   href={href}
                   onClick={onNavigate}
