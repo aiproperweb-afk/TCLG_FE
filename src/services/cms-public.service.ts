@@ -5,6 +5,8 @@ import type { PublishedPage } from '@/types/cms.types';
 
 /** How long a published page may be served before it is checked again, in seconds. */
 export const CMS_REVALIDATE_SECONDS = 5;
+/** Cache tag on everything read from the CMS; the revalidate endpoint drops it on publish. */
+export const CMS_CACHE_TAG = 'cms';
 const TIMEOUT_MS = 5_000;
 
 const isRunningInProduction = () =>
@@ -31,7 +33,7 @@ export async function fetchPublishedPage(path: string): Promise<PublishedPage | 
     response = await fetch(
       `${ENV.cmsServerUrl}/cms/public/pages?path=${encodeURIComponent(path)}`,
       {
-        next: { revalidate: CMS_REVALIDATE_SECONDS },
+        next: { revalidate: CMS_REVALIDATE_SECONDS, tags: [CMS_CACHE_TAG] },
         signal: AbortSignal.timeout(TIMEOUT_MS),
       },
     );

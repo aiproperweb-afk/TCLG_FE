@@ -97,7 +97,11 @@ editor uses, so editing starts from exactly what visitors see.
 - **Icons**: names in `src/lib/cms/icons.ts` must match `ICON_NAMES` in the backend's
   `src/validators/cmsValues.schema.js`.
 
-Published content is cached for 5 seconds (`CMS_REVALIDATE_SECONDS`). `CMS_API_URL` lets the
+Published content is cached for 5 seconds (`CMS_REVALIDATE_SECONDS`), but a cached page serves its old
+copy to the first visitor after that window, and a CDN may hold it longer. To make publishes show up
+**immediately**, set the same `REVALIDATE_SECRET` here and in the API's environment, and give the API
+`FRONTEND_REVALIDATE_URL=https://<site>/api/cms/revalidate`. After a publish, unpublish, rollback or
+delete the API calls that endpoint, which drops the cached page (`src/app/api/cms/revalidate/route.ts`). `CMS_API_URL` lets the
 Next.js server reach the API on a different address than the browser.
 
 Checks:
