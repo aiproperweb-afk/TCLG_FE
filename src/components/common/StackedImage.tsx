@@ -25,7 +25,7 @@ export function StackedImage({ src, alt, backSrc, side = "left", className }: Pr
           left ? "left-0" : "right-0",
         )}
       >
-        <Image src={back} alt="" fill sizes="560px" className="object-cover" />
+        <Image quality={90} src={back} alt="" fill sizes="560px" className="object-cover" />
       </div>
       <div
         className={cn(
@@ -33,7 +33,7 @@ export function StackedImage({ src, alt, backSrc, side = "left", className }: Pr
           left ? "left-[3.5%]" : "right-[3.5%]",
         )}
       >
-        <Image src={back} alt="" fill sizes="620px" className="object-cover" />
+        <Image quality={90} src={back} alt="" fill sizes="620px" className="object-cover" />
       </div>
       <div
         className={cn(
@@ -41,7 +41,7 @@ export function StackedImage({ src, alt, backSrc, side = "left", className }: Pr
           left ? "right-0" : "left-0",
         )}
       >
-        <Image src={src} alt={alt} fill sizes="(min-width:1024px) 640px, 90vw" className="object-cover" />
+        <Image quality={90} src={src} alt={alt} fill sizes="(min-width:1024px) 850px, 130vw" className="object-cover" />
       </div>
     </div>
   );

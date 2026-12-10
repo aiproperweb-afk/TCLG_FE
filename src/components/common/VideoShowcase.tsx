@@ -18,7 +18,7 @@ export function VideoShowcase({ poster, videoSrc, title = "TCLG event highlights
     <div className="relative aspect-[1346/674] min-h-[320px] w-full overflow-hidden rounded-[24px] bg-night">
       {playing && videoSrc ? (
         <>
-          <video src={videoSrc} autoPlay controls className="absolute inset-0 size-full object-cover" title={title} />
+          <video src={videoSrc} autoPlay controls playsInline className="absolute inset-0 size-full bg-black object-contain" title={title} />
           <button
             type="button"
             onClick={() => setPlaying(false)}
@@ -30,7 +30,7 @@ export function VideoShowcase({ poster, videoSrc, title = "TCLG event highlights
         </>
       ) : (
         <>
-          <Image src={poster} alt="" fill sizes="100vw" className="object-cover opacity-30" />
+          <Image quality={90} src={poster} alt="" fill sizes="100vw" className="object-cover opacity-30" />
           <button
             type="button"
             onClick={() => setPlaying(true)}

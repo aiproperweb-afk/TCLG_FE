@@ -13,11 +13,11 @@ export function TallImageCards({ title, cards }: { title: string; cards: MediaCa
               key={c.title}
               className="group relative aspect-[421/654] overflow-hidden rounded-[12px] bg-ink sm:last:col-span-2 lg:last:col-span-1"
             >
-              <Image
+              <Image quality={90}
                 src={c.image.src}
                 alt={c.image.alt}
                 fill
-                sizes="(min-width:1024px) 420px, (min-width:640px) 50vw, 100vw"
+                sizes="(min-width:1024px) 1000px, 200vw"
                 className="object-cover transition-transform duration-700 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/0 to-black/30" />

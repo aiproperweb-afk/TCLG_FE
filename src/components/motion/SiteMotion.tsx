@@ -23,6 +23,8 @@ export function SiteMotion() {
     scopes.forEach((scope) => {
       scope.querySelectorAll<HTMLElement>(`${TEXT},img`).forEach((el) => {
         if (el.closest("[data-no-motion]")) return;
+        // The reveal ends at full opacity, which would cancel a dimmed backdrop.
+        if (el.tagName === "IMG" && /(^|\s)opacity-/.test(el.className)) return;
         // Nested targets ride along with their animated ancestor.
         let p = el.parentElement;
         while (p && p !== scope) {

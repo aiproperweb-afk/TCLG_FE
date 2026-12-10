@@ -91,7 +91,6 @@ export const servicePages: Record<string, PageSections> = {
         backImage: { src: '/images/luxury/services-back.webp', alt: '' },
       },
     ],
-    ['shared.tallCards', { title: 'Luxury Travel Services', cards: cards(LUXURY.serviceCards) }],
     ['shared.infoCards', { title: 'Discover World-Class Hotel Brands', cards: infoCards(LUXURY.hotelBrands) }],
     plainContact,
   ],

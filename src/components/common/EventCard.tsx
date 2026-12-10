@@ -6,7 +6,7 @@ export function EventCard({ event }: { event: SportingEvent }) {
   return (
     <article className="flex min-w-0 flex-col gap-[18px]">
       <div className="relative aspect-[430/300] overflow-hidden rounded-[10px] border border-black/5">
-        <Image
+        <Image quality={90}
           src={event.image.src}
           alt={event.image.alt}
           fill
@@ -21,9 +21,7 @@ export function EventCard({ event }: { event: SportingEvent }) {
         <h3 className="truncate font-display text-2xl leading-[34px] md:text-[28px]" title={event.title}>
           {event.title}
         </h3>
-        <p className={cn("text-[17px] tracking-[-0.085px]", event.comingSoon && "text-[#9e9e9e] blur-[2px]")}>
-          {event.date}
-        </p>
+        {!event.comingSoon && <p className="text-[17px] tracking-[-0.085px]">{event.date}</p>}
       </div>
     </article>
   );

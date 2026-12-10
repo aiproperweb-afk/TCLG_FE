@@ -13,7 +13,7 @@ export function PhotoCardCarousel({ title, cards }: { title: string; cards: Medi
             <CarouselSlide key={c.title + c.image.src} className="basis-[80%] sm:basis-[45%] lg:basis-[calc(25%-12px)]">
               <article className="flex flex-col gap-5">
                 <div className="relative aspect-[300/266] overflow-hidden rounded-[10px]">
-                  <Image src={c.image.src} alt={c.image.alt} fill sizes="(min-width:1024px) 300px, 80vw" className="object-cover" />
+                  <Image quality={90} src={c.image.src} alt={c.image.alt} fill sizes="(min-width:1024px) 300px, 80vw" className="object-cover" />
                 </div>
                 <div className="flex flex-col gap-2">
                   <h3 className="font-display text-xl leading-tight md:text-2xl">{c.title}</h3>

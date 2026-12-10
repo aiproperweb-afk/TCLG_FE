@@ -4,8 +4,7 @@ export function HomeHeroSkeleton() {
     <div role="status" aria-busy="true" aria-label="Loading">
       <section className="relative isolate flex min-h-[520px] w-full items-end overflow-clip bg-neutral-900 md:min-h-[572px]">
         <div className="shimmer absolute inset-0 -z-10 opacity-20" />
-        <div className="mx-auto flex w-full max-w-[943px] flex-col items-center gap-12 px-16 pt-24 pb-14 md:gap-[90px] md:px-4 md:pb-20">
-          <div className="shimmer h-[100px] w-[300px] rounded-full opacity-30 md:h-[147px] md:w-[425px]" />
+        <div className="mx-auto flex w-full max-w-[943px] flex-col items-center px-16 pt-24 pb-14 md:px-4 md:pb-20">
           <div className="flex w-full flex-col gap-3">
             <div className="shimmer h-5 w-28 rounded-md opacity-40" />
             <div className="shimmer h-10 w-4/5 rounded-md opacity-40 md:h-14" />

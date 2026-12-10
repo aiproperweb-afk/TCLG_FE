@@ -112,13 +112,16 @@ const events = (items: readonly SportingEvent[]) =>
 
 export const eventGridContent = { title: 'Upcoming Global Sporting Events', events: events(UPCOMING_EVENTS) };
 
+/** Shipped with the site; also played by published pages that have no video of their own. */
+const DEFAULT_VIDEO = '/videos/tclg-event-management.mp4';
+
 export const videoContent = {
   title: 'TCLG Event Management',
   description:
     'Creating exceptional experiences through innovative event planning, seamless execution, and creative solutions that turn every occasion into a memorable event.',
   poster: '/images/home/video-bg.webp',
   /** An https:// link to an .mp4 file, or a file under /videos/. */
-  videoUrl: process.env.NEXT_PUBLIC_SHOWREEL_URL ?? '',
+  videoUrl: process.env.NEXT_PUBLIC_SHOWREEL_URL ?? DEFAULT_VIDEO,
 };
 
 /** Only direct video files on https or the site's own /videos folder can play. */
@@ -223,7 +226,7 @@ export const sharedSections = {
   'shared.video': defineSection('Video showcase', videoContent, (c) => (
     <section className="container-wide py-12 md:py-20">
       <SectionHeading title={c.title} description={c.description || undefined} className="mb-10 md:mb-[50px]" />
-      <VideoShowcase poster={c.poster} videoSrc={safeVideo(c.videoUrl)} />
+      <VideoShowcase poster={c.poster} videoSrc={safeVideo(c.videoUrl || DEFAULT_VIDEO)} />
     </section>
   )),
 

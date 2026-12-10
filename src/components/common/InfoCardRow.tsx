@@ -13,7 +13,7 @@ export function InfoCardRow({ title, cards }: { title: string; cards: Info[] }) 
           {cards.map((c, i) => (
             <article key={`${c.title}-${i}`} className="flex flex-col overflow-hidden rounded-[10px] bg-white">
               <div className="relative aspect-[240/180]">
-                <Image src={c.image.src} alt={c.image.alt} fill sizes="(min-width:1024px) 300px, 50vw" className="object-cover" />
+                <Image quality={90} src={c.image.src} alt={c.image.alt} fill sizes="(min-width:1024px) 300px, 50vw" className="object-cover" />
               </div>
               <div className="flex flex-1 flex-col gap-2 p-4 md:p-5">
                 <h3 className="font-figtree text-base font-semibold text-ink">{c.title}</h3>

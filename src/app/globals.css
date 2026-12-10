@@ -121,6 +121,16 @@ body {
 @keyframes ken-burns { from { scale: 1.12; } to { scale: 1; } }
 .kenburns { animation: ken-burns 2.4s var(--ease-out-expo) both; }
 
+/* Home hero slides */
+@keyframes hero-in-right { from { translate: 100% 0; } }
+@keyframes hero-in-left { from { translate: -100% 0; } }
+@keyframes hero-out-left { to { translate: -100% 0; visibility: hidden; } }
+@keyframes hero-out-right { to { translate: 100% 0; visibility: hidden; } }
+.hero-in-right { animation: hero-in-right 0.7s var(--ease-out-expo) both; }
+.hero-in-left { animation: hero-in-left 0.7s var(--ease-out-expo) both; }
+.hero-out-left { animation: hero-out-left 0.7s var(--ease-out-expo) both; }
+.hero-out-right { animation: hero-out-right 0.7s var(--ease-out-expo) both; }
+
 /* Header slide-down */
 @keyframes header-in { from { transform: translateY(-100%); opacity: 0; } to { transform: none; opacity: 1; } }
 header.sticky { animation: header-in 0.7s var(--ease-out-expo) 0.1s both; }
@@ -171,5 +181,6 @@ main a:hover > img, main a:hover img { transition: scale 0.7s var(--ease-out-exp
   .rv, .rv-img { opacity: 1 !important; translate: none !important; scale: 1 !important; filter: none !important; transition: none !important; }
   .page-transition, .kenburns, header.sticky, .mega-item, .splash-logo img { animation: none !important; }
   .splash { transition: none; }
+  .hero-in-right, .hero-in-left, .hero-out-left, .hero-out-right { animation-duration: 0.01ms; }
   html { scroll-behavior: auto; }
 }

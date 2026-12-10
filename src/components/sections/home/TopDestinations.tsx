@@ -31,7 +31,7 @@ export function TopDestinations({ content = topDestinationsContent }: { content?
         {destinations.map((d, i) => (
           <CarouselSlide key={i} className="w-[80vw] max-w-[385px]">
             <article className="group relative h-[460px] overflow-hidden rounded-[10px] md:h-[567px]">
-              <Image src={d.image.src} alt={d.image.alt} fill sizes="385px" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+              <Image quality={90} src={d.image.src} alt={d.image.alt} fill sizes="(min-width:640px) 900px, 220vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
               <div className="absolute inset-x-0 bottom-0 h-[200px] bg-gradient-to-b from-transparent to-black/80" />
               <div className="absolute inset-x-[30px] bottom-8 flex flex-col gap-2.5 text-white">
                 <h3 className="font-display text-[28px]">{d.title}</h3>

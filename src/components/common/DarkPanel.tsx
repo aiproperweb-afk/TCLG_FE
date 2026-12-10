@@ -50,7 +50,7 @@ export function DarkPanel({ title, subtitle, bullets, image, cta, className, chi
           )}
         </div>
         <div className="relative aspect-[622/692] w-full overflow-hidden rounded-[24px]">
-          <Image src={image.src} alt={image.alt} fill sizes="(min-width:1024px) 620px, 100vw" className="object-cover" />
+          <Image quality={90} src={image.src} alt={image.alt} fill sizes="(min-width:1024px) 1050px, 170vw" className="object-cover" />
         </div>
       </div>
     </section>

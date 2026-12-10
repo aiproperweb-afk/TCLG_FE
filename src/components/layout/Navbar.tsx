@@ -201,7 +201,7 @@ function MegaMenu({ content, open, onNavigate }: { content: HeaderContent; open:
         open ? "visible translate-y-0 opacity-100" : "invisible -translate-y-1 opacity-0",
       )}
     >
-      <div className="grid grid-cols-[1fr_auto] gap-6 rounded-2xl border border-[#e8e6ff] bg-white p-8 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.25)]">
+      <div className="grid grid-cols-[1fr_auto] gap-6 rounded-b-2xl border border-[#e8e6ff] bg-white p-8 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.25)]">
         <div>
           <p className="mb-5 font-display text-xl text-plum">{content.servicesLabel}</p>
           <ul className="grid grid-cols-2 gap-x-6 gap-y-4">
@@ -231,7 +231,7 @@ function MegaMenu({ content, open, onNavigate }: { content: HeaderContent; open:
         </div>
         <div className="flex w-[300px] flex-col gap-4 border-l border-black/10 pl-6">
           <div className="relative aspect-[300/200] overflow-hidden rounded-[22px]">
-            <Image src={content.menuImage.src} alt={content.menuImage.alt} fill sizes="300px" className="object-cover" />
+            <Image quality={90} src={content.menuImage.src} alt={content.menuImage.alt} fill sizes="300px" className="object-cover" />
           </div>
           <Link
             href={content.menuCta.href}

@@ -19,7 +19,7 @@ export function ImageTitleGrid({
         {items.map((item, i) => (
           <article key={`${item.title}-${i}`} className="flex flex-col gap-4">
             <div className="group relative aspect-[379/252] overflow-hidden rounded-[12px]">
-              <Image
+              <Image quality={90}
                 src={item.image.src}
                 alt={item.image.alt}
                 fill

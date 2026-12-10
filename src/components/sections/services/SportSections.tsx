@@ -23,7 +23,7 @@ export function MissionVision({ content = missionVisionContent }: { content?: Mi
         <div className="flex flex-col gap-6">
           <h2 className="heading-lg text-ink">{title}</h2>
           <div className="relative aspect-[490/325] overflow-hidden rounded-[12px]">
-            <Image src={image.src} alt={image.alt} fill sizes="(min-width:1024px) 560px, 100vw" className="object-cover" />
+            <Image quality={90} src={image.src} alt={image.alt} fill sizes="(min-width:1024px) 560px, 100vw" className="object-cover" />
           </div>
           {lead && <p className="font-figtree text-xl text-ink md:text-2xl">{lead}</p>}
         </div>
@@ -69,7 +69,7 @@ export function ConnectingSport({ content = connectingSportContent }: { content?
       </div>
       {banner.src && (
         <div className="relative mt-4 aspect-[1440/330] w-full">
-          <Image src={banner.src} alt={banner.alt} fill sizes="100vw" className="object-cover object-bottom" />
+          <Image quality={90} src={banner.src} alt={banner.alt} fill sizes="100vw" className="object-cover object-bottom" />
         </div>
       )}
     </section>
@@ -99,7 +99,7 @@ export function FootballBusiness({ content = footballBusinessContent }: { conten
         <div className="flex flex-col gap-8">
           <h2 className="heading-lg text-ink">{title}</h2>
           <div className="relative aspect-[490/335] overflow-hidden border-[6px] border-white shadow-sm">
-            <Image src={image.src} alt={image.alt} fill sizes="(min-width:1024px) 560px, 100vw" className="object-cover" />
+            <Image quality={90} src={image.src} alt={image.alt} fill sizes="(min-width:1024px) 560px, 100vw" className="object-cover" />
           </div>
         </div>
         <div className="flex flex-col gap-5 font-figtree text-[15px] leading-relaxed text-ink/80 lg:pt-4">
@@ -146,7 +146,7 @@ export function Keynote({ content = keynoteContent }: { content?: KeynoteContent
           </span>
           <h2 className="heading-lg relative pt-10 text-ink md:pt-16">{title}</h2>
           <div className="relative aspect-[490/170] overflow-hidden">
-            <Image src={cities.src} alt={cities.alt} fill sizes="(min-width:1024px) 520px, 100vw" className="object-cover" />
+            <Image quality={90} src={cities.src} alt={cities.alt} fill sizes="(min-width:1024px) 520px, 100vw" className="object-cover" />
           </div>
           <blockquote className="flex flex-col gap-5">
             <p className="font-figtree text-xl text-ink md:text-2xl">{quote}</p>
@@ -156,7 +156,7 @@ export function Keynote({ content = keynoteContent }: { content?: KeynoteContent
         <div className="hidden w-px bg-brand lg:block" />
         <div className="flex flex-col gap-6">
           <div className="relative aspect-[490/400] overflow-hidden">
-            <Image src={map.src} alt={map.alt} fill sizes="(min-width:1024px) 520px, 100vw" className="object-cover" />
+            <Image quality={90} src={map.src} alt={map.alt} fill sizes="(min-width:1024px) 520px, 100vw" className="object-cover" />
           </div>
           <p className="font-figtree text-[15px] leading-relaxed text-ink/80">
             {networkBefore} <strong className="text-ink">{network}</strong>

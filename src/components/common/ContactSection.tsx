@@ -37,7 +37,7 @@ export function ContactSection({ variant, className, content }: Props) {
         {dark && (
           <>
             {data.background.src && (
-              <Image src={data.background.src} alt={data.background.alt} fill sizes="100vw" className="object-cover opacity-20" />
+              <Image quality={90} src={data.background.src} alt={data.background.alt} fill sizes="100vw" className="object-cover opacity-20" />
             )}
             <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(29,29,32,0)_0%,rgba(29,29,32,1)_100%)] opacity-60" />
           </>
@@ -47,12 +47,12 @@ export function ContactSection({ variant, className, content }: Props) {
           <div className="hidden grid-cols-[315fr_340fr] gap-5 sm:grid">
             {first && (
               <div className="relative aspect-[315/578] overflow-hidden rounded-[22px]">
-                <Image src={first.src} alt={first.alt} fill sizes="(min-width:1024px) 315px, 45vw" className="object-cover" />
+                <Image quality={90} src={first.src} alt={first.alt} fill sizes="(min-width:1024px) 900px, 100vw" className="object-cover" />
               </div>
             )}
             {second && (
               <div className="relative aspect-[340/578] overflow-hidden rounded-[22px]">
-                <Image src={second.src} alt={second.alt} fill sizes="(min-width:1024px) 340px, 45vw" className="object-cover" />
+                <Image quality={90} src={second.src} alt={second.alt} fill sizes="(min-width:1024px) 900px, 100vw" className="object-cover" />
               </div>
             )}
           </div>

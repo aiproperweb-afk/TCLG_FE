@@ -32,7 +32,7 @@ export function EventGallery({ content = eventGalleryContent }: { content?: Even
 function Tile({ picture, className }: { picture: Picture; className: string }) {
   return (
     <div className={`relative overflow-hidden rounded-[12px] ${className}`}>
-      <Image
+      <Image quality={90}
         src={picture.src}
         alt={picture.alt}
         fill

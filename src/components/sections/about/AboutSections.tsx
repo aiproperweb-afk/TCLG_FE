@@ -17,7 +17,7 @@ export type AboutHeroContent = typeof aboutHeroContent;
 export function AboutHero({ content = aboutHeroContent }: { content?: AboutHeroContent }) {
   return (
     <section className="relative isolate flex min-h-[460px] items-end md:min-h-[576px]">
-      <Image src={content.background.src} alt={content.background.alt} fill priority sizes="100vw" className="-z-20 object-cover" />
+      <Image quality={90} src={content.background.src} alt={content.background.alt} fill priority sizes="100vw" className="-z-20 object-cover" />
       <div className="absolute inset-0 -z-10 bg-black/50" />
       <div className="mx-auto flex w-full max-w-[1248px] flex-col gap-8 px-4 pb-14 md:px-6 md:pb-20 lg:pl-[52px]">
         {content.showAudio && <BusinessHeadAudio />}
@@ -55,7 +55,7 @@ export function AboutIntro({ content = aboutIntroContent }: { content?: AboutInt
           )}
         </div>
         <div className="relative aspect-[500/280] overflow-hidden">
-          <Image src={image.src} alt={image.alt} fill sizes="500px" className="object-cover" />
+          <Image quality={90} src={image.src} alt={image.alt} fill sizes="500px" className="object-cover" />
         </div>
       </div>
     </section>

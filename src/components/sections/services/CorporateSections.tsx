@@ -33,7 +33,7 @@ export function CorporateAbout({ content = corporateAboutContent }: { content?: 
             {title} {titleAccent && <span className="text-muted">{titleAccent}</span>}
           </h2>
           <div className="relative aspect-[400/285] overflow-hidden">
-            <Image src={image.src} alt={image.alt} fill sizes="400px" className="object-cover" />
+            <Image quality={90} src={image.src} alt={image.alt} fill sizes="400px" className="object-cover" />
           </div>
         </div>
         <div className="flex flex-col gap-5 font-figtree text-base text-ink/80 lg:pt-1">
@@ -147,19 +147,19 @@ export function WhyUs({ content = whyUsContent }: { content?: WhyUsContent }) {
   const { eyebrow, title, description, background, items, promo } = content;
   return (
     <section className="relative isolate overflow-hidden bg-night py-16 text-white md:py-24">
-      {background.src && <Image src={background.src} alt={background.alt} fill sizes="100vw" className="-z-10 object-cover opacity-25" />}
+      {background.src && <Image quality={90} src={background.src} alt={background.alt} fill sizes="100vw" className="-z-10 object-cover opacity-25" />}
       <div className="container-site">
         <SectionHeading eyebrow={eyebrow || undefined} title={title} tone="light" description={description || undefined} className="mb-10 md:mb-14" />
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {items.map(({ title: itemTitle, text, icon }, i) => {
             const Icon = iconFor(icon);
             return (
-              <article key={i} className="flex flex-col gap-4 rounded-[10px] border border-white/10 bg-white/[0.06] p-7 backdrop-blur-sm">
+              <article key={i} className="flex flex-col gap-4 rounded-[10px] border border-white/10 bg-white/[0.06] p-7">
                 <span className="grid size-11 place-items-center rounded-full border border-brand text-brand">
                   <Icon className="size-5" />
                 </span>
                 <h3 className="font-display text-2xl">{itemTitle}</h3>
-                <p className="font-figtree text-sm leading-relaxed text-white/70">{text}</p>
+                <p className="font-figtree text-sm leading-relaxed text-white/90">{text}</p>
               </article>
             );
           })}

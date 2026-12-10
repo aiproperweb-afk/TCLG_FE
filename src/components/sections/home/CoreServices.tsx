@@ -8,7 +8,7 @@ type Tile = {
   title: string;
   href: string;
   image: { src: string; alt: string };
-  /** Optional bullet list shown over the image (e.g. Sports Travel). */
+  /** Optional bullet list shown when the card is hovered (e.g. Sports Travel). */
   details?: string[];
 };
 
@@ -56,41 +56,36 @@ export function CoreServices({ content = coreServicesContent }: { content?: Core
 }
 
 function ServiceTile({ service, wide }: { service: Tile; wide: boolean }) {
-  const details = service.details?.length ? service.details : undefined;
+  const details = service.details?.filter(Boolean).length ? service.details.filter(Boolean) : undefined;
   return (
     <Link href={service.href || "#"} className="group relative block h-[300px] overflow-hidden rounded-[10px] bg-charcoal md:h-[360px]">
-      <Image
+      <Image quality={90}
         src={service.image.src}
         alt={service.image.alt}
         fill
         sizes={wide ? "(min-width:768px) 50vw, 100vw" : "(min-width:768px) 33vw, 100vw"}
         className="object-cover transition-transform duration-700 group-hover:scale-105"
       />
-      <div
-        className={cn(
-          "absolute inset-0 transition-opacity duration-300",
-          details
-            ? "bg-gradient-to-r from-black/85 via-black/40 to-transparent"
-            : "bg-gradient-to-t from-[rgba(16,12,8,0.8)] to-[rgba(16,12,8,0)] to-60%",
-        )}
-      />
-      {details ? (
-        <div className="absolute inset-0 flex flex-col justify-center gap-3.5 p-6 md:p-8">
-          <h3 className="font-display text-3xl text-white md:text-[34px]">{service.title}</h3>
-          <ul className="flex w-fit flex-col">
-            {details.map((d, i) => (
-              <li key={i} className="flex items-center gap-2.5 border-b border-white/20 py-1 text-sm font-medium text-white md:text-base">
-                <span className="size-2 rounded-full bg-white" />
-                {d}
-              </li>
-            ))}
-          </ul>
-        </div>
-      ) : (
-        <h3 className="absolute bottom-7 left-6 max-w-[280px] font-display text-3xl leading-10 text-white md:left-8 md:text-[34px]">
-          {service.title}
-        </h3>
+      <div className="absolute inset-0 bg-gradient-to-t from-[rgba(16,12,8,0.8)] to-[rgba(16,12,8,0)] to-60%" />
+      {details && (
+        <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/50 to-black/10 transition-opacity duration-300 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100 group-focus-visible:opacity-100" />
       )}
+      {/* Only the heading shows until the card is hovered or focused; touch screens, which cannot hover, show everything. */}
+      <div className="absolute inset-x-0 bottom-0 flex flex-col px-6 pb-7 md:px-8">
+        <h3 className="max-w-[280px] font-display text-3xl leading-10 text-white md:text-[34px]">{service.title}</h3>
+        {details && (
+          <div data-no-motion className="grid transition-all duration-300 [@media(hover:hover)]:grid-rows-[0fr] [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:grid-rows-[1fr] [@media(hover:hover)]:group-hover:opacity-100 group-focus-visible:grid-rows-[1fr] group-focus-visible:opacity-100">
+            <ul className="flex w-fit min-h-0 flex-col overflow-hidden">
+              {details.map((d, i) => (
+                <li key={i} className="flex items-center gap-2.5 border-b border-white/20 py-1 text-sm font-medium text-white first:mt-3 md:text-base">
+                  <span className="size-2 shrink-0 rounded-full bg-white" />
+                  {d}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
       <span className="absolute right-6 bottom-7 grid size-[35px] place-items-center rounded-full border border-white/70 text-white opacity-0 transition-opacity group-hover:opacity-100">
         <ArrowUpRight className="size-4" />
       </span>

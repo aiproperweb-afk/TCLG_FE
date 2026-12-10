@@ -51,7 +51,7 @@ export function CtaBanner({ content = ctaBannerContent }: { content?: CtaBannerC
     <section className="container-wide py-12 md:py-16">
       <div className="relative isolate overflow-hidden rounded-[24px] bg-night px-6 py-14 text-center text-white md:px-16 md:py-20">
         {background.src && (
-          <Image src={background.src} alt={background.alt} fill sizes="100vw" className="-z-10 object-cover opacity-25" />
+          <Image quality={90} src={background.src} alt={background.alt} fill sizes="100vw" className="-z-10 object-cover opacity-25" />
         )}
         {eyebrow && <p className="font-figtree text-xs font-semibold tracking-[0.2em] text-brand uppercase">{eyebrow}</p>}
         <h2 className="heading-lg mx-auto mt-4 max-w-[820px]">{title}</h2>

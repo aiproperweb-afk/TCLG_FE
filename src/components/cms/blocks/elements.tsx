@@ -141,7 +141,7 @@ interface ImageBlockProps extends BlockProps {
 
 export function ImageBlock({ id, puck: { dragRef: attach, isEditing }, src, alt = '', href }: ImageBlockProps) {
   const picture = src ? (
-    <Image
+    <Image quality={90}
       src={resolveAsset(src)}
       alt={alt}
       width={1600}

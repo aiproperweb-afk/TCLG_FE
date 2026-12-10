@@ -41,7 +41,7 @@ export function BrandAmbassador({ content = brandAmbassadorContent }: { content?
           {ambassadors.map((a, i) => (
             <CarouselSlide key={i} className="basis-[75%] sm:basis-[calc(50%-8px)]">
               <div className="relative aspect-[314/604] overflow-hidden rounded-[9px]">
-                <Image src={a.image.src} alt={a.image.alt} fill sizes="(min-width:1024px) 314px, 70vw" className="object-cover" />
+                <Image quality={90} src={a.image.src} alt={a.image.alt} fill sizes="(min-width:1024px) 420px, 90vw" className="object-cover" />
                 <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black to-transparent" />
                 <span className="absolute bottom-[14%] left-1/2 -translate-x-1/2 rounded-full bg-white/20 px-7 py-3.5 font-display text-lg whitespace-nowrap backdrop-blur-sm md:text-[20px]">
                   {a.title}
