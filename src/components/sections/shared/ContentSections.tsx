@@ -168,9 +168,9 @@ export function Testimonials({ content = testimonialsContent }: { content?: Test
 const tel = (phone: string) => `tel:${phone.replace(/[^+\d]/g, "")}`;
 
 export const contactPanelContent = {
-  title: "Send a Message!",
-  text: "Have a question or want to work together? We'd love to hear from you. Reach out using the form below or contact us directly.",
-  submitLabel: "Contact Us Now!",
+  title: "Contact Us!",
+  text: "Let’s turn your ideas into memorable experiences. Get in touch with our team to discuss your event, travel, or sporting requirements.",
+  submitLabel: "Submit Enquiry",
   infoTitle: "Contact Information",
   rows: [
     { label: "Registered Office:", value: siteConfig.offices.registered.short as string, href: "", icon: "MapPin" },
@@ -190,8 +190,8 @@ export function ContactPanel({ content = contactPanelContent }: { content?: Cont
       <div className="mx-auto grid max-w-[1200px] items-start gap-10 lg:grid-cols-[470px_1fr] lg:gap-[100px]">
         <div className="flex flex-col gap-6">
           <h2 className="font-display text-4xl tracking-[-0.9px] text-ink md:text-5xl">{content.title}</h2>
-          {content.text && <p className="font-figtree text-lg text-ink">{content.text}</p>}
-          <ContactForm size="lg" submitLabel={content.submitLabel || "Submit"} />
+          {content.text && <p className="font-figtree text-lg tracking-[-0.5px] text-ink">{content.text}</p>}
+          <ContactForm size="lg" submitLabel={content.submitLabel || undefined} />
         </div>
         <aside className="rounded-[24px] bg-mist p-6 md:p-[50px]">
           <h2 className="mb-6 font-display text-[28px] text-ink">{content.infoTitle}</h2>

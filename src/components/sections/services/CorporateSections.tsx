@@ -6,6 +6,9 @@ import { iconFor } from "@/lib/cms/icons";
 
 type IconCard = { title: string; text: string; icon: string };
 
+/** Section intro line under a heading (Figma: Figtree Light 22px). */
+const intro = "max-w-[900px] font-figtree text-lg font-light md:text-[22px] md:leading-[1.5]";
+
 /* ---------------------------------------------------------------- About */
 
 export const corporateAboutContent = {
@@ -25,19 +28,19 @@ export type CorporateAboutContent = typeof corporateAboutContent;
 export function CorporateAbout({ content = corporateAboutContent }: { content?: CorporateAboutContent }) {
   const { eyebrow, title, titleAccent, image, lead, paragraphs } = content;
   return (
-    <section className="container-site py-12 md:py-20">
-      <div className="grid gap-10 lg:grid-cols-[400px_1fr] lg:gap-16">
+    <section className="container-site py-12 md:py-[100px]">
+      <div className="grid gap-10 lg:grid-cols-[440px_1fr] lg:gap-20">
         <div className="flex flex-col gap-5">
-          {eyebrow && <p className="font-figtree text-xs font-semibold tracking-[0.2em] text-brand uppercase">{eyebrow}</p>}
+          {eyebrow && <p className="font-figtree text-sm font-semibold tracking-[3px] text-brand uppercase">{eyebrow}</p>}
           <h2 className="heading-lg text-ink">
             {title} {titleAccent && <span className="text-muted">{titleAccent}</span>}
           </h2>
-          <div className="relative aspect-[400/285] overflow-hidden">
-            <Image quality={90} src={image.src} alt={image.alt} fill sizes="400px" className="object-cover" />
+          <div className="relative aspect-[440/320] overflow-hidden lg:aspect-auto lg:min-h-[320px] lg:flex-1">
+            <Image quality={90} src={image.src} alt={image.alt} fill sizes="(min-width:1024px) 640px, 150vw" className="object-cover" />
           </div>
         </div>
-        <div className="flex flex-col gap-5 font-figtree text-base text-ink/80 lg:pt-1">
-          {lead && <p className="text-lg font-semibold text-ink md:text-xl">{lead}</p>}
+        <div className="flex flex-col gap-5 font-figtree text-lg font-light text-ink md:text-xl md:leading-[1.55]">
+          {lead && <p className="text-xl font-semibold md:text-2xl md:leading-[1.4]">{lead}</p>}
           {paragraphs.map((p, i) => (
             <p key={i}>{p}</p>
           ))}
@@ -56,7 +59,7 @@ export const keyObjectivesContent = {
     {
       title: "Our Vision",
       icon: "Eye",
-      text: "To be the leading company that offers the most creative, exceptional and unforgettable events.",
+      text: "To be the leading company that offers the most creative, exceptional and unforgettable events — setting new benchmarks for corporate experiences in India and abroad, and the first choice for brands that value quality.",
     },
     {
       title: "Our Mission",
@@ -75,27 +78,27 @@ export type KeyObjectivesContent = typeof keyObjectivesContent;
 
 export function KeyObjectives({ content = keyObjectivesContent }: { content?: KeyObjectivesContent }) {
   return (
-    <section className="container-site py-12 md:py-16">
+    <section className="container-site pt-6 pb-12 md:pt-10 md:pb-[100px]">
       <SectionHeading
         eyebrow={content.eyebrow || undefined}
         title={<span className="text-ink">{content.title}</span>}
-        className="mb-10 md:mb-12"
+        className="mb-10 md:mb-14"
       />
-      <div className="grid gap-4 md:grid-cols-3">
+      <div className="grid gap-6 md:grid-cols-3">
         {content.items.map(({ title, text, icon }, i) => {
           const Icon = iconFor(icon);
           return (
-            <article key={i} className="flex min-h-[280px] flex-col gap-4 rounded-[12px] bg-mist p-7 md:min-h-[360px]">
-              <span className="mb-3 grid size-11 place-items-center rounded-md bg-brand text-white">
-                <Icon className="size-5" />
+            <article key={i} className="flex flex-col gap-5 rounded-[12px] bg-mist px-7 py-8 lg:px-9 lg:py-10">
+              <span className="grid size-[72px] place-items-center rounded-[12px] bg-brand text-white">
+                <Icon className="size-8" />
               </span>
-              <h3 className="font-display text-2xl text-ink">{title}</h3>
-              <p className="font-figtree text-sm leading-relaxed text-ink/80 md:text-[15px]">{text}</p>
+              <h3 className="font-display text-[28px] leading-[34px] text-ink">{title}</h3>
+              <p className="font-figtree text-lg font-light leading-[1.55] text-ink">{text}</p>
             </article>
           );
         })}
       </div>
-      <hr className="mt-16 border-black/10 md:mt-24" />
+      <hr className="mt-16 border-black/10 md:mt-[100px]" />
     </section>
   );
 }
@@ -146,29 +149,29 @@ export type WhyUsContent = typeof whyUsContent;
 export function WhyUs({ content = whyUsContent }: { content?: WhyUsContent }) {
   const { eyebrow, title, description, background, items, promo } = content;
   return (
-    <section className="relative isolate overflow-hidden bg-night py-16 text-white md:py-24">
-      {background.src && <Image quality={90} src={background.src} alt={background.alt} fill sizes="100vw" className="-z-10 object-cover opacity-25" />}
+    <section className="relative isolate overflow-hidden bg-night py-16 text-white md:py-[100px]">
+      {background.src && <Image quality={90} src={background.src} alt={background.alt} fill sizes="100vw" className="-z-10 object-cover opacity-[0.12]" />}
       <div className="container-site">
-        <SectionHeading eyebrow={eyebrow || undefined} title={title} tone="light" description={description || undefined} className="mb-10 md:mb-14" />
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <SectionHeading eyebrow={eyebrow || undefined} title={title} tone="light" description={description || undefined} descriptionClassName={`${intro} text-white`} className="mb-10 md:mb-14" />
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {items.map(({ title: itemTitle, text, icon }, i) => {
             const Icon = iconFor(icon);
             return (
-              <article key={i} className="flex flex-col gap-4 rounded-[10px] border border-white/10 bg-white/[0.06] p-7">
-                <span className="grid size-11 place-items-center rounded-full border border-brand text-brand">
-                  <Icon className="size-5" />
+              <article key={i} className="flex flex-col gap-[18px] rounded-[12px] border border-white/[0.12] bg-white/[0.12] px-7 py-8 lg:px-8 lg:py-9">
+                <span className="grid size-16 place-items-center rounded-full border-[1.5px] border-brand text-brand">
+                  <Icon className="size-7" />
                 </span>
-                <h3 className="font-display text-2xl">{itemTitle}</h3>
-                <p className="font-figtree text-sm leading-relaxed text-white/90">{text}</p>
+                <h3 className="font-display text-[28px] leading-[34px]">{itemTitle}</h3>
+                <p className="font-figtree text-[17px] leading-[1.6]">{text}</p>
               </article>
             );
           })}
           {promo.title && (
-            <article className="flex flex-col gap-4 rounded-[10px] bg-brand p-7">
-              <h3 className="font-display text-2xl leading-snug">{promo.title}</h3>
-              {promo.text && <p className="font-figtree text-sm text-white/90">{promo.text}</p>}
+            <article className="flex flex-col gap-[18px] rounded-[12px] bg-brand px-7 py-8 lg:px-8 lg:py-9">
+              <h3 className="font-display text-[28px] leading-[34px]">{promo.title}</h3>
+              {promo.text && <p className="font-figtree text-[17px] leading-[1.55]">{promo.text}</p>}
               {promo.cta.label && (
-                <ButtonLink href={promo.cta.href || "#"} variant="light" size="sm" className="mt-auto self-start text-sm">
+                <ButtonLink href={promo.cta.href || "#"} variant="light" className="mt-auto self-start font-figtree">
                   {promo.cta.label}
                 </ButtonLink>
               )}
@@ -209,27 +212,28 @@ export type BusinessModelContent = typeof businessModelContent;
 
 export function BusinessModel({ content = businessModelContent }: { content?: BusinessModelContent }) {
   return (
-    <section className="bg-sand py-16 md:py-24">
+    <section className="bg-sand py-16 md:py-[100px]">
       <div className="container-site">
         <SectionHeading
           eyebrow={content.eyebrow || undefined}
           title={<span className="text-ink">{content.title}</span>}
-          description={content.description ? <span className="text-ink">{content.description}</span> : undefined}
+          description={content.description || undefined}
+          descriptionClassName={`${intro} text-ink`}
           className="mb-10 md:mb-14"
         />
-        <div className="grid gap-4 md:grid-cols-3">
+        <div className="grid gap-6 md:grid-cols-3">
           {content.items.map(({ title, text, icon }, i) => {
             const Icon = iconFor(icon);
             return (
-              <article key={i} className="flex flex-col gap-4 rounded-[12px] bg-white p-7">
+              <article key={i} className="flex flex-col gap-[18px] rounded-[12px] bg-white px-7 py-8 lg:px-8 lg:py-9">
                 <div className="flex items-start justify-between">
-                  <span className="grid size-11 place-items-center rounded-md bg-brand text-white">
-                    <Icon className="size-5" />
+                  <span className="grid size-16 place-items-center rounded-[12px] bg-brand text-white">
+                    <Icon className="size-7" />
                   </span>
-                  <span className="font-display text-4xl text-brand/40">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="font-figtree text-5xl font-semibold text-brand/35">{String(i + 1).padStart(2, "0")}</span>
                 </div>
-                <h3 className="font-display text-2xl text-ink">{title}</h3>
-                <p className="font-figtree text-sm leading-relaxed text-ink/80">{text}</p>
+                <h3 className="font-display text-[28px] leading-[34px] text-ink">{title}</h3>
+                <p className="font-figtree text-lg font-light leading-[1.55] text-ink">{text}</p>
               </article>
             );
           })}

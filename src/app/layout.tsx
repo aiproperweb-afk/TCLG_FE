@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { dmSans, figtree, marcellus } from "@/config/fonts";
+import { anton, dmSans, figtree, marcellus } from "@/config/fonts";
 import { siteConfig } from "@/config/site";
 import "./globals.css";
 
@@ -24,7 +24,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${marcellus.variable} ${dmSans.variable} ${figtree.variable}`}>
+    <html lang="en" className={`${marcellus.variable} ${dmSans.variable} ${figtree.variable} ${anton.variable}`}>
       <body className="min-h-dvh antialiased">{children}</body>
     </html>
   );

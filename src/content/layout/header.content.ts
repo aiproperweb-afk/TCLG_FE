@@ -13,8 +13,8 @@ export const headerContent = {
   ],
   servicesLabel: "Services",
   services: SERVICE_LINKS.map(({ title, description, href, icon }) => ({ title, description, href, icon })),
-  menuImage: { src: "/images/heroes/sport.webp", alt: "Stadium at night" },
-  menuCta: { label: "Contact Us", href: ROUTES.contact as string },
+  menuImage: { src: "/images/brand/menu-team.webp", alt: "The TCLG team" },
+  menuCta: { label: "About Us", href: ROUTES.about as string },
   inquiry: { label: "To More Inquiry", phone: siteConfig.inquiryPhone as string },
 };
 

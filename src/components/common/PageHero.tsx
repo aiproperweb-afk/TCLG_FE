@@ -8,6 +8,8 @@ type Props = {
   imageAlt?: string;
   overlay?: string;
   children?: ReactNode;
+  /** Shown just above the title, e.g. the audio player. */
+  above?: ReactNode;
   className?: string;
   objectPosition?: string;
 };
@@ -18,6 +20,7 @@ export function PageHero({
   imageAlt = "",
   overlay = "bg-black/40",
   children,
+  above,
   className,
   objectPosition = "center",
 }: Props) {
@@ -35,7 +38,8 @@ export function PageHero({
       <div className={cn("absolute inset-0 -z-10", overlay)} />
       <div className="absolute inset-x-0 bottom-0 -z-10 h-1/2 bg-gradient-to-t from-black/60 to-transparent" />
       <div className="mx-auto w-full max-w-[1296px] px-4 pb-12 md:px-6 md:pb-20">
-        <h1 className="heading-xl max-w-[930px] text-white">{title}</h1>
+        {above && <div className="mb-8">{above}</div>}
+        <h1 className="heading-xl max-w-[1100px] text-white">{title}</h1>
         {children}
       </div>
     </section>

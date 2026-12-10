@@ -201,10 +201,10 @@ function MegaMenu({ content, open, onNavigate }: { content: HeaderContent; open:
         open ? "visible translate-y-0 opacity-100" : "invisible -translate-y-1 opacity-0",
       )}
     >
-      <div className="grid grid-cols-[1fr_auto] gap-6 rounded-b-2xl border border-[#e8e6ff] bg-white p-8 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.25)]">
+      <div className="grid grid-cols-[1fr_auto] gap-6 rounded-b-2xl border border-[#e4e4f6] bg-white p-8 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.25)]">
         <div>
-          <p className="mb-5 font-display text-xl text-plum">{content.servicesLabel}</p>
-          <ul className="grid grid-cols-2 gap-x-6 gap-y-4">
+          <p className="mb-4 font-display text-xl text-plum">{content.servicesLabel}</p>
+          <ul className="grid grid-cols-2 gap-x-6 gap-y-4 xl:gap-x-16">
             {content.services.map(({ title, description, href, icon }, i) => {
               const Icon = iconFor(icon);
               return (
@@ -212,14 +212,14 @@ function MegaMenu({ content, open, onNavigate }: { content: HeaderContent; open:
                 <Link
                   href={href}
                   onClick={onNavigate}
-                  className="group flex gap-3 rounded-xl p-2.5 transition-colors hover:bg-[#f5f5f5]"
+                  className="group flex items-start gap-2 rounded-xl px-2 py-4 transition-colors hover:bg-[#f6f6f6]"
                 >
-                  <span className="grid size-10 shrink-0 place-items-center rounded-lg border border-black/10 bg-white">
-                    <Icon className="size-5 text-ink" />
+                  <span className="grid size-10 shrink-0 place-items-center rounded-lg border border-[#eaeaf0] bg-white">
+                    <Icon className="size-6 text-ink" />
                   </span>
                   <span className="flex flex-col gap-1">
-                    <span className="font-display text-xl text-ink group-hover:text-brand">{title}</span>
-                    <span className="font-sans text-sm leading-snug font-normal tracking-normal text-ink/70">
+                    <span className="font-display text-lg text-[#2f2f2f] group-hover:text-brand">{title}</span>
+                    <span className="font-sans text-[13px] leading-[17px] font-normal tracking-normal text-[#4f4f4f]">
                       {description}
                     </span>
                   </span>
@@ -229,16 +229,16 @@ function MegaMenu({ content, open, onNavigate }: { content: HeaderContent; open:
             })}
           </ul>
         </div>
-        <div className="flex w-[300px] flex-col gap-4 border-l border-black/10 pl-6">
-          <div className="relative aspect-[300/200] overflow-hidden rounded-[22px]">
+        <div className="flex w-[300px] flex-col gap-5 border-l border-black/10 pl-6 xl:w-[345px]">
+          <div className="relative aspect-[300/201] overflow-hidden rounded-xl">
             <Image quality={90} src={content.menuImage.src} alt={content.menuImage.alt} fill sizes="300px" className="object-cover" />
           </div>
           <Link
             href={content.menuCta.href}
             onClick={onNavigate}
-            className="inline-flex items-center gap-1 font-sans text-lg font-medium text-brand hover:underline"
+            className="inline-flex items-center gap-1 font-figtree text-base font-medium text-brand hover:underline"
           >
-            {content.menuCta.label} <ChevronRight className="size-4" />
+            {content.menuCta.label} <ChevronRight className="size-5" />
           </Link>
         </div>
       </div>

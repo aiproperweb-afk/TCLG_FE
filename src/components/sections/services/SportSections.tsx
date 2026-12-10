@@ -18,16 +18,16 @@ export type MissionVisionContent = typeof missionVisionContent;
 export function MissionVision({ content = missionVisionContent }: { content?: MissionVisionContent }) {
   const { title, image, lead, paragraphs } = content;
   return (
-    <section className="container-site py-12 md:py-20">
-      <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
+    <section className="container-site py-12 md:py-[100px]">
+      <div className="grid gap-10 lg:grid-cols-2 lg:gap-20">
         <div className="flex flex-col gap-6">
           <h2 className="heading-lg text-ink">{title}</h2>
-          <div className="relative aspect-[490/325] overflow-hidden rounded-[12px]">
+          <div className="relative aspect-[584/390] overflow-hidden rounded-[24px]">
             <Image quality={90} src={image.src} alt={image.alt} fill sizes="(min-width:1024px) 560px, 100vw" className="object-cover" />
           </div>
-          {lead && <p className="font-figtree text-xl text-ink md:text-2xl">{lead}</p>}
+          {lead && <p className="font-figtree text-xl leading-[1.4] text-ink md:text-[28px]">{lead}</p>}
         </div>
-        <div className="flex flex-col gap-5 font-figtree text-base leading-relaxed text-ink/80 lg:pt-[72px]">
+        <div className="flex flex-col gap-6 font-figtree text-lg font-light leading-[1.6] text-ink md:text-xl lg:pt-2">
           {paragraphs.map((p, i) => (
             <p key={i}>{p}</p>
           ))}
@@ -55,20 +55,20 @@ export type ConnectingSportContent = typeof connectingSportContent;
 export function ConnectingSport({ content = connectingSportContent }: { content?: ConnectingSportContent }) {
   const { title, lead, paragraphs, banner } = content;
   return (
-    <section className="pt-12 md:pt-20">
-      <div className="container-site grid gap-10 lg:grid-cols-2 lg:gap-16">
+    <section className="border-t border-[#e6e6e6] pt-12 md:pt-[100px]">
+      <div className="container-site grid gap-10 lg:grid-cols-2 lg:gap-20">
         <div className="flex flex-col gap-6">
           <h2 className="heading-lg whitespace-pre-line text-ink">{title}</h2>
-          {lead && <p className="font-figtree text-lg text-ink md:text-xl">{lead}</p>}
+          {lead && <p className="font-figtree text-xl leading-[1.45] text-ink md:text-[26px]">{lead}</p>}
         </div>
-        <div className="flex flex-col gap-4 font-figtree text-[15px] leading-relaxed text-ink/80">
+        <div className="flex flex-col gap-6 font-figtree text-lg font-light leading-[1.6] text-ink md:text-xl">
           {paragraphs.map((p, i) => (
             <p key={i}>{p}</p>
           ))}
         </div>
       </div>
       {banner.src && (
-        <div className="relative mt-4 aspect-[1440/330] w-full">
+        <div className="relative mt-8 aspect-[1440/420] w-full">
           <Image quality={90} src={banner.src} alt={banner.alt} fill sizes="100vw" className="object-cover object-bottom" />
         </div>
       )}
@@ -94,16 +94,16 @@ export type FootballBusinessContent = typeof footballBusinessContent;
 export function FootballBusiness({ content = footballBusinessContent }: { content?: FootballBusinessContent }) {
   const { title, image, lead, paragraphs } = content;
   return (
-    <section className="bg-sand py-16 md:py-24">
-      <div className="container-site grid gap-10 lg:grid-cols-2 lg:gap-16">
+    <section className="bg-sand py-16 md:py-[100px]">
+      <div className="container-site grid gap-10 lg:grid-cols-2 lg:gap-20">
         <div className="flex flex-col gap-8">
           <h2 className="heading-lg text-ink">{title}</h2>
-          <div className="relative aspect-[490/335] overflow-hidden border-[6px] border-white shadow-sm">
+          <div className="relative aspect-[584/362] overflow-hidden">
             <Image quality={90} src={image.src} alt={image.alt} fill sizes="(min-width:1024px) 560px, 100vw" className="object-cover" />
           </div>
         </div>
-        <div className="flex flex-col gap-5 font-figtree text-[15px] leading-relaxed text-ink/80 lg:pt-4">
-          {lead && <p className="border-b border-brand pb-6 text-lg font-semibold text-ink">{lead}</p>}
+        <div className="flex flex-col gap-7 font-figtree text-lg font-light leading-[1.6] text-ink md:text-xl">
+          {lead && <p className="border-b-2 border-brand pb-7 text-xl leading-[1.5] font-semibold md:text-2xl">{lead}</p>}
           {paragraphs.map((p, i) => (
             <p key={i}>{p}</p>
           ))}
@@ -116,7 +116,7 @@ export function FootballBusiness({ content = footballBusinessContent }: { conten
 /* ---------------------------------------------------------------- Keynote */
 
 export const keynoteContent = {
-  watermark: "2026",
+  watermark: "2027",
   title: "Keynote",
   cities: { src: "/images/sport/keynote-cities.webp", alt: "Singapore, Beijing, London and Kuala Lumpur" },
   quote:
@@ -135,31 +135,32 @@ export type KeynoteContent = typeof keynoteContent;
 export function Keynote({ content = keynoteContent }: { content?: KeynoteContent }) {
   const { watermark, title, cities, quote, author, map, networkBefore, network, networkAfter } = content;
   return (
-    <section className="container-site py-16 md:py-24">
-      <div className="grid gap-10 lg:grid-cols-[1fr_auto_1fr] lg:gap-14">
-        <div className="relative flex flex-col gap-6">
-          <span
-            aria-hidden
-            className="pointer-events-none absolute -top-6 left-0 font-display text-[120px] leading-none text-black/[0.07] select-none md:text-[180px]"
-          >
-            {watermark}
-          </span>
-          <h2 className="heading-lg relative pt-10 text-ink md:pt-16">{title}</h2>
-          <div className="relative aspect-[490/170] overflow-hidden">
+    <section className="container-site py-16 md:py-[100px]">
+      <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
+        <div className="relative flex min-w-0 flex-col gap-8 overflow-hidden">
+          <div className="relative h-[130px] md:h-[190px]">
+            <span
+              aria-hidden
+              className="pointer-events-none absolute -top-3 left-0 text-[170px] leading-none text-[#ededed] select-none [font-family:Impact,var(--font-anton),sans-serif] md:-top-7 md:text-[270px]"
+            >
+              {watermark}
+            </span>
+            <h2 className="heading-lg absolute bottom-2 left-0 text-ink">{title}</h2>
+          </div>
+          <div className="relative aspect-[584/201] overflow-hidden">
             <Image quality={90} src={cities.src} alt={cities.alt} fill sizes="(min-width:1024px) 520px, 100vw" className="object-cover" />
           </div>
           <blockquote className="flex flex-col gap-5">
-            <p className="font-figtree text-xl text-ink md:text-2xl">{quote}</p>
-            {author && <footer className="text-sm font-semibold tracking-wider text-brand">{author}</footer>}
+            <p className="font-figtree text-xl leading-[1.4] text-ink md:text-[28px]">{quote}</p>
+            {author && <footer className="font-figtree text-lg font-semibold tracking-[1px] text-brand">{author}</footer>}
           </blockquote>
         </div>
-        <div className="hidden w-px bg-brand lg:block" />
-        <div className="flex flex-col gap-6">
-          <div className="relative aspect-[490/400] overflow-hidden">
-            <Image quality={90} src={map.src} alt={map.alt} fill sizes="(min-width:1024px) 520px, 100vw" className="object-cover" />
+        <div className="flex flex-col justify-end gap-6 lg:border-l-[3px] lg:border-brand lg:pl-16">
+          <div className="relative aspect-[558/457] overflow-hidden bg-[#e6e6e6]">
+            <Image quality={90} src={map.src} alt={map.alt} fill sizes="(min-width:1024px) 520px, 100vw" className="object-contain" />
           </div>
-          <p className="font-figtree text-[15px] leading-relaxed text-ink/80">
-            {networkBefore} <strong className="text-ink">{network}</strong>
+          <p className="font-figtree text-lg font-light leading-[1.6] text-ink md:text-xl">
+            {networkBefore} <strong className="font-semibold">{network}</strong>
             {networkAfter}
           </p>
         </div>

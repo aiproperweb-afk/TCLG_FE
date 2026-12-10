@@ -17,7 +17,7 @@ type Props = {
   className?: string;
 };
 
-export function ContactForm({ tone = "light", size = "md", submitLabel = "Submit", className }: Props) {
+export function ContactForm({ tone = "light", size = "md", submitLabel = "Submit Enquiry", className }: Props) {
   const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
   const {
     register,
@@ -39,7 +39,12 @@ export function ContactForm({ tone = "light", size = "md", submitLabel = "Submit
     }
   };
 
-  const label = cn("text-[17px] font-medium", tone === "dark" ? "text-white" : "text-ink");
+  const label = cn("text-[17px] font-medium", tone === "dark" ? "text-white" : "text-plum-soft");
+  const required = (
+    <span aria-hidden className="text-[#fe4329]">
+      {" *"}
+    </span>
+  );
   const field = cn(
     "w-full rounded-[7px] bg-field px-5 text-[15px] text-black backdrop-blur-[5px] placeholder:text-black/70 outline-none focus:ring-2 focus:ring-brand",
     size === "lg" ? "h-16" : "h-12",
@@ -51,18 +56,21 @@ export function ContactForm({ tone = "light", size = "md", submitLabel = "Submit
       <div className="flex flex-col gap-3.5">
         <div className="flex flex-col gap-2">
           <label htmlFor="cf-name" className={label}>
-            Name
+            Full Name
+            {required}
           </label>
-          <input id="cf-name" placeholder="Enter your name" autoComplete="name" className={field} {...register("name")} />
+          <input id="cf-name" aria-required placeholder="Enter your name" autoComplete="name" className={field} {...register("name")} />
           {errors.name && <p className={errorCls}>{errors.name.message}</p>}
         </div>
 
         <div className="flex flex-col gap-2">
           <label htmlFor="cf-email" className={label}>
-            Email
+            Email Address
+            {required}
           </label>
           <input
             id="cf-email"
+              aria-required
             type="email"
             placeholder="Enter your email"
             autoComplete="email"
@@ -74,7 +82,8 @@ export function ContactForm({ tone = "light", size = "md", submitLabel = "Submit
 
         <div className="flex flex-col gap-2">
           <label htmlFor="cf-phone" className={label}>
-            Phone
+            Phone Number
+            {required}
           </label>
           <div className={cn("flex items-stretch overflow-hidden rounded-[7px] bg-field backdrop-blur-[5px] focus-within:ring-2 focus-within:ring-brand", size === "lg" ? "h-16" : "h-12")}>
             <span className="grid w-[55px] shrink-0 place-items-center border-r border-white bg-[rgb(236_237_234/0.48)] text-[15px] font-bold text-brand-ink">
@@ -82,6 +91,7 @@ export function ContactForm({ tone = "light", size = "md", submitLabel = "Submit
             </span>
             <input
               id="cf-phone"
+              aria-required
               type="tel"
               inputMode="tel"
               placeholder="Enter your phone number"
@@ -95,11 +105,13 @@ export function ContactForm({ tone = "light", size = "md", submitLabel = "Submit
 
         <div className="flex flex-col gap-2">
           <label htmlFor="cf-service" className={label}>
-            Service
+            Service Interested In
+            {required}
           </label>
           <div className="relative">
             <select
               id="cf-service"
+              aria-required
               className={cn(field, "appearance-none pr-10")}
               defaultValue=""
               {...register("service")}

@@ -16,8 +16,8 @@ export function PhotoCardCarousel({ title, cards }: { title: string; cards: Medi
                   <Image quality={90} src={c.image.src} alt={c.image.alt} fill sizes="(min-width:1024px) 300px, 80vw" className="object-cover" />
                 </div>
                 <div className="flex flex-col gap-2">
-                  <h3 className="font-display text-xl leading-tight md:text-2xl">{c.title}</h3>
-                  {c.description && <p className="text-sm text-white/90 md:text-[15px]">{c.description}</p>}
+                  <h3 className="font-display text-2xl leading-[30px] md:text-[28px] md:leading-[34px]">{c.title}</h3>
+                  {c.description && <p className="text-base md:text-lg">{c.description}</p>}
                 </div>
               </article>
             </CarouselSlide>

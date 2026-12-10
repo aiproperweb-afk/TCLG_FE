@@ -18,10 +18,10 @@ export function EventCard({ event }: { event: SportingEvent }) {
         />
       </div>
       <div className="flex flex-col gap-1 text-ink-soft">
-        <h3 className="truncate font-display text-2xl leading-[34px] md:text-[28px]" title={event.title}>
+        <h3 className="truncate text-xl leading-[34px] font-semibold uppercase" title={event.title}>
           {event.title}
         </h3>
-        {!event.comingSoon && <p className="text-[17px] tracking-[-0.085px]">{event.date}</p>}
+        {!event.comingSoon && <p className="text-[17px] leading-6 tracking-[-0.085px]">{event.date}</p>}
       </div>
     </article>
   );

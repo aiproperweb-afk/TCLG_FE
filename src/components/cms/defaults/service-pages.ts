@@ -35,7 +35,7 @@ const noCta = { label: '', href: ROUTES.contact as string };
 
 export const servicePages: Record<string, PageSections> = {
   '/services/corporate-events': () => [
-    hero('Where Corporate Vision Meets Flawless Execution', '/images/heroes/corporate.webp', { focus: 'top' }),
+    hero('Where Corporate Vision Meets Flawless Execution', '/images/heroes/corporate.webp', { focus: 'top', showAudio: true }),
     ['corporate.about', corporateAboutContent],
     ['corporate.objectives', keyObjectivesContent],
     ['shared.team', { ...teamGridContent, title: 'Key Team', eyebrow: 'One team, several magic hands' }],
@@ -61,19 +61,18 @@ export const servicePages: Record<string, PageSections> = {
 
   '/services/mice-travel': () => [
     hero('Where Business Meets Exceptional Hospitality', '/images/heroes/mice.webp'),
-    ['shared.imageCarousel', { title: 'Our International MICE Destinations', items: cards(MICE.destinations) }],
     [
       'shared.split',
       {
         ...splitContent,
         title: 'Explore the World, Connect Beyond Borders.',
         features: features(MICE.explore),
+        plainList: true,
         cta: noCta,
         image: { src: '/images/mice/explore.webp', alt: 'Business traveller on a flight' },
         backImage: { src: '/images/mice/explore-back.webp', alt: '' },
       },
     ],
-    ['shared.tallCards', { title: 'Corporate Services', cards: cards(MICE.corporateServices) }],
     ['shared.darkPanel', darkPanelContent],
     plainContact,
   ],

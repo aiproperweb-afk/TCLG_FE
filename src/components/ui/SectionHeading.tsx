@@ -8,6 +8,7 @@ type Props = {
   align?: "left" | "center";
   tone?: "dark" | "light";
   className?: string;
+  descriptionClassName?: string;
   as?: "h1" | "h2" | "h3";
 };
 
@@ -18,6 +19,7 @@ export function SectionHeading({
   align = "center",
   tone = "dark",
   className,
+  descriptionClassName,
   as: Tag = "h2",
 }: Props) {
   return (
@@ -29,7 +31,7 @@ export function SectionHeading({
       )}
     >
       {eyebrow && (
-        <p className="font-figtree text-xs font-semibold tracking-[0.2em] text-brand uppercase">
+        <p className="font-figtree text-sm font-semibold tracking-[3px] text-brand uppercase">
           {eyebrow}
         </p>
       )}
@@ -39,6 +41,7 @@ export function SectionHeading({
           className={cn(
             "text-base md:text-lg",
             tone === "dark" ? "text-plum/80" : "text-white/85",
+            descriptionClassName,
           )}
         >
           {description}

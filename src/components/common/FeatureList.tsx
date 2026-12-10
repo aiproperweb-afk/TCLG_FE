@@ -4,20 +4,22 @@ import { cn } from "@/lib/utils";
 type Item = { title: string; description?: string; active?: boolean };
 
 /** Divider list in muted Marcellus type (Figma: "Explore the World…", "Luxury Travel Services"). */
-export function FeatureList({ items, className }: { items: Item[]; className?: string }) {
+export function FeatureList({ items, className, plain }: { items: Item[]; className?: string; plain?: boolean }) {
   return (
     <ul className={cn("flex flex-col border-t border-line", className)}>
       {items.map((item) => (
         <li key={item.title} className="border-b border-line py-4 md:py-[19px]">
           <p
             className={cn(
-              "font-display text-xl leading-snug md:text-[28px] md:leading-[34px]",
+              plain
+                ? "font-figtree text-xl font-medium md:text-2xl md:leading-[34px]"
+                : "font-display text-xl leading-snug md:text-[28px] md:leading-[34px]",
               item.active ? "text-plum" : "text-muted",
             )}
           >
             {item.title}
           </p>
-          {item.description && <p className="mt-1.5 text-sm text-plum md:text-base">{item.description}</p>}
+          {item.description && <p className="mt-2.5 text-base text-[#211e23] md:text-lg">{item.description}</p>}
         </li>
       ))}
     </ul>

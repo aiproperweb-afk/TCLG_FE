@@ -31,7 +31,7 @@ export function TeamGrid({
               <Image quality={90} src={m.image.src} alt={m.image.alt} fill sizes="180px" className="object-cover" />
             </div>
             <p className="font-display text-xl text-ink md:text-2xl">{m.name}</p>
-            <p className="mt-1 text-sm text-ink/80">{m.role}</p>
+            <p className="mt-1 font-figtree text-base text-ink/80">{m.role}</p>
           </li>
         ))}
       </ul>

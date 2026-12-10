@@ -14,8 +14,8 @@ export function Achievements({ content = achievementsContent }: { content?: Achi
         <h2 className="shrink-0 font-display text-[22px] text-black">{content.title}</h2>
         <dl className="grid grid-cols-1 gap-4 text-plum sm:grid-cols-3 lg:gap-[30px]">
           {content.stats.map((a, i) => (
-            <div key={i} className="flex flex-col-reverse gap-1.5 border-l border-plum/15 py-3 pl-5 lg:min-w-[280px]">
-              <dt className="text-lg font-medium md:text-xl lg:whitespace-nowrap">{a.label}</dt>
+            <div key={i} className="flex flex-col-reverse gap-1.5 border-l border-plum/16 py-3 pl-5 lg:min-w-[280px]">
+              <dt className="text-lg leading-6 font-medium md:text-xl lg:whitespace-nowrap">{a.label}</dt>
               <dd className="font-display text-4xl tracking-[-0.48px] md:text-5xl md:leading-[52px]">{a.value}</dd>
             </div>
           ))}

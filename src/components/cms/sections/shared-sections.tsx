@@ -12,6 +12,7 @@ import { StackedImage } from '@/components/common/StackedImage';
 import { TallImageCards } from '@/components/common/TallImageCards';
 import { TeamGrid, teamGridContent, type TeamGridContent } from '@/components/common/TeamGrid';
 import { VideoShowcase } from '@/components/common/VideoShowcase';
+import { BusinessHeadAudio } from '@/components/sections/about/BusinessHeadAudio';
 import { EventGallery } from '@/components/sections/events/EventGallery';
 import { eventGalleryContent } from '@/content/events/gallery.content';
 import {
@@ -61,6 +62,8 @@ export const pageHeroContent = {
   image: image('/images/heroes/sport.webp'),
   shade: 'dark' as keyof typeof SHADES,
   focus: 'center' as keyof typeof FOCUS,
+  /** The "Voice from Business Head" player above the title. */
+  showAudio: false,
 };
 
 export const splitContent = {
@@ -73,6 +76,8 @@ export const splitContent = {
   image: image('/images/concert/services.webp', 'Event planners discussing a concept'),
   backImage: image('/images/concert/services-back.webp', ''),
   showBackImage: true,
+  /** List items in the plain sans type used on the MICE page. */
+  plainList: false,
   imageSide: 'left' as 'left' | 'right',
 };
 
@@ -98,7 +103,7 @@ export const darkPanelContent = {
   title: 'MICE Trips',
   subtitle: 'CORPORATE TOUR AND LEISURE TRAVELS',
   bullets: [...MICE.trips],
-  image: image('/images/mice/trips.webp', 'Dubai skyline in the morning haze'),
+  image: image('/images/mice/trips.webp', 'Museum of the Future in Dubai at night'),
   cta: { label: 'Explore Now', href: ROUTES.contact as string },
 };
 
@@ -138,6 +143,7 @@ export const sharedSections = {
       imageAlt={c.image.alt}
       overlay={SHADES[c.shade] ?? SHADES.dark}
       objectPosition={FOCUS[c.focus] ?? 'center'}
+      above={c.showAudio ? <BusinessHeadAudio /> : undefined}
     />
   )),
 
@@ -156,17 +162,18 @@ export const sharedSections = {
       }
     >
       <h2 className="heading-lg text-plum">{c.title}</h2>
-      {c.lead && <p className="font-figtree text-lg font-semibold text-plum md:text-xl">{c.lead}</p>}
+      {c.lead && <p className="text-xl font-semibold text-plum md:text-2xl">{c.lead}</p>}
       {c.paragraphs.map((p, i) => (
-        <p key={i} className="text-base text-ink/80">
+        <p key={i} className="text-lg text-[#211e23]">
           {p}
         </p>
       ))}
-      {c.listLabel && <p className="font-sans text-sm font-bold tracking-wide text-plum uppercase">{c.listLabel}</p>}
+      {c.listLabel && <p className="text-lg font-semibold text-plum uppercase">{c.listLabel}</p>}
       {c.features.length > 0 && (
         <FeatureList
           items={c.features.map((f) => ({ title: f.title, description: f.description || undefined, active: f.highlight }))}
           className={c.listLabel || c.lead ? 'border-t-0' : undefined}
+          plain={c.plainList}
         />
       )}
       {c.cta.label && (
