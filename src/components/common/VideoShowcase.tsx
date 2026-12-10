@@ -52,7 +52,7 @@ export function VideoShowcase({ poster, videoSrc, title = "TCLG event highlights
               alt=""
               width={149}
               height={149}
-              className={cn("transition-transform hover:scale-105", compact ? "size-[77px]" : "size-24 md:size-[149px]")}
+              className={cn("transition-transform cursor-pointer hover:scale-105", compact ? "size-[77px]" : "size-24 md:size-[149px]")}
             />
             {!compact && <span className="text-xl md:text-[28px]">Play Now</span>}
           </button>
