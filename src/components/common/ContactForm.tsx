@@ -2,12 +2,13 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ChevronDown, CheckCircle2 } from "lucide-react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { Button } from "@/components/ui/Button";
 import { SERVICE_OPTIONS } from "@/constants/navigation";
 import { cn } from "@/lib/utils";
 import { contactSchema, type ContactFormValues } from "@/schemas/contact.schema";
+import { ContactThankYou } from "./ContactThankYou";
 import { submitContact } from "@/services/contact.service";
 
 type Props = {
@@ -19,6 +20,9 @@ type Props = {
 
 export function ContactForm({ tone = "light", size = "md", submitLabel = "Submit Enquiry", className }: Props) {
   const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
+  const [errorMessage, setErrorMessage] = useState("Something went wrong. Please try again.");
+  const [submitted, setSubmitted] = useState<ContactFormValues | null>(null);
+  const submissionInProgress = useRef(false);
   const {
     register,
     handleSubmit,
@@ -30,12 +34,19 @@ export function ContactForm({ tone = "light", size = "md", submitLabel = "Submit
   });
 
   const onSubmit = async (values: ContactFormValues) => {
+    if (submissionInProgress.current) return;
+    submissionInProgress.current = true;
+    setStatus("idle");
     try {
       await submitContact(values);
+      setSubmitted(values);
       setStatus("success");
       reset();
-    } catch {
+    } catch (error) {
+      setErrorMessage(error instanceof Error ? error.message : "Something went wrong. Please try again.");
       setStatus("error");
+    } finally {
+      submissionInProgress.current = false;
     }
   };
 
@@ -51,8 +62,25 @@ export function ContactForm({ tone = "light", size = "md", submitLabel = "Submit
   );
   const errorCls = "text-sm text-red-400";
 
+  if (submitted) {
+    return (
+      <ContactThankYou
+        values={submitted}
+        tone={tone}
+        onReset={() => {
+          setSubmitted(null);
+          setStatus("idle");
+        }}
+      />
+    );
+  }
+
   return (
     <form onSubmit={handleSubmit(onSubmit)} noValidate className={cn("flex flex-col gap-7", className)}>
+      <div className="absolute -left-[10000px] h-px w-px overflow-hidden" aria-hidden="true">
+        <label htmlFor="cf-website">Leave this field empty</label>
+        <input id="cf-website" type="text" tabIndex={-1} autoComplete="off" {...register("website")} />
+      </div>
       <div className="flex flex-col gap-3.5">
         <div className="flex flex-col gap-2">
           <label htmlFor="cf-name" className={label}>
@@ -141,7 +169,7 @@ export function ContactForm({ tone = "light", size = "md", submitLabel = "Submit
             <CheckCircle2 className="size-4 text-brand" /> Thanks! Our team will get back to you shortly.
           </p>
         )}
-        {status === "error" && <p className={errorCls}>Something went wrong. Please try again.</p>}
+        {status === "error" && <p className={errorCls}>{errorMessage}</p>}
       </div>
     </form>
   );
