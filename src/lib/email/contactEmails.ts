@@ -28,10 +28,8 @@ export function thankYouEmail(v: ContactFormValues) {
    <td><img src="${site}/images/brand/logo.webp" alt="TCLG" width="110" style="display:block;border:0"></td>
    <td align="right" style="font:bold 10px ${BODY};letter-spacing:1.5px;color:#333">EVENTS · SPORTS · TRAVEL</td>
   </tr></table></td></tr>
- <tr><td align="center" bgcolor="#4b0f66" background="${site}/images/email/thank-you-confetti.jpeg" style="background-color:#4b0f66;background-image:url('${site}/images/email/thank-you-confetti.jpeg');background-position:center;background-repeat:no-repeat;background-size:cover;padding:34px 24px 30px">
-  <div style="width:46px;height:46px;line-height:46px;border-radius:50%;background:${GREEN};color:#fff;font:bold 24px ${BODY};text-align:center;margin:0 auto 14px">&#10003;</div>
-  <h1 style="margin:0 0 10px;font:normal 28px ${HEAD};color:#fff">Thank You for Contacting Us</h1>
-  <p style="margin:0;font:12px ${BODY};color:#e6d9ee">Your message has reached the TCLG team.</p></td></tr>
+ <tr><td align="center" style="padding:0;background:#4b0f66">
+  <img src="${site}/images/email/thank-you-banner.jpeg" alt="Thank You for Contacting Us. Your message has reached the TCLG team." width="600" style="display:block;width:100%;max-width:600px;height:auto;border:0"></td></tr>
  <tr><td style="padding:26px 30px 8px">
   <p style="margin:0 0 14px;font:bold 13px ${BODY};color:#111">Dear ${first},</p>
   <p style="margin:0 0 14px;font:12px/1.7 ${BODY};color:#555">Thank you for reaching out to ${esc(siteConfig.fullName)}. We've received your enquiry, and one of our specialists will get back to you shortly to understand your requirements in detail.</p>
