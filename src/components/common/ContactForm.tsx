@@ -8,7 +8,6 @@ import { Button } from "@/components/ui/Button";
 import { SERVICE_OPTIONS } from "@/constants/navigation";
 import { cn } from "@/lib/utils";
 import { contactSchema, type ContactFormValues } from "@/schemas/contact.schema";
-import { ContactThankYou } from "./ContactThankYou";
 import { submitContact } from "@/services/contact.service";
 
 type Props = {
@@ -21,7 +20,6 @@ type Props = {
 export function ContactForm({ tone = "light", size = "md", submitLabel = "Submit Enquiry", className }: Props) {
   const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState("Something went wrong. Please try again.");
-  const [submitted, setSubmitted] = useState<ContactFormValues | null>(null);
   const submissionInProgress = useRef(false);
   const {
     register,
@@ -39,7 +37,6 @@ export function ContactForm({ tone = "light", size = "md", submitLabel = "Submit
     setStatus("idle");
     try {
       await submitContact(values);
-      setSubmitted(values);
       setStatus("success");
       reset();
     } catch (error) {
@@ -61,19 +58,6 @@ export function ContactForm({ tone = "light", size = "md", submitLabel = "Submit
     size === "lg" ? "h-16" : "h-12",
   );
   const errorCls = "text-sm text-red-400";
-
-  if (submitted) {
-    return (
-      <ContactThankYou
-        values={submitted}
-        tone={tone}
-        onReset={() => {
-          setSubmitted(null);
-          setStatus("idle");
-        }}
-      />
-    );
-  }
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} noValidate className={cn("flex flex-col gap-7", className)}>
