@@ -11,7 +11,8 @@ export class ApiError extends Error {
 
 /** Thin fetch wrapper. Point NEXT_PUBLIC_API_URL at your backend; defaults to Next route handlers. */
 export async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(`${API_BASE}${path}`, {
+  const url = /^https?:\/\//i.test(path) ? path : `${API_BASE}${path}`;
+  const res = await fetch(url, {
     ...init,
     headers: { "Content-Type": "application/json", ...init?.headers },
   });
