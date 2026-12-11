@@ -9,6 +9,7 @@ import { SERVICE_OPTIONS } from "@/constants/navigation";
 import { cn } from "@/lib/utils";
 import { contactSchema, type ContactFormValues } from "@/schemas/contact.schema";
 import { submitContact } from "@/services/contact.service";
+import { TURNSTILE_SITE_KEY, TurnstileWidget, type TurnstileHandle } from "./TurnstileWidget";
 
 type Props = {
   tone?: "dark" | "light";
@@ -20,6 +21,8 @@ type Props = {
 export function ContactForm({ tone = "light", size = "md", submitLabel = "Submit Enquiry", className }: Props) {
   const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState("Something went wrong. Please try again.");
+  const [captchaToken, setCaptchaToken] = useState<string | null>(null);
+  const captcha = useRef<TurnstileHandle>(null);
   const submissionInProgress = useRef(false);
   const {
     register,
@@ -36,13 +39,15 @@ export function ContactForm({ tone = "light", size = "md", submitLabel = "Submit
     submissionInProgress.current = true;
     setStatus("idle");
     try {
-      await submitContact(values);
+      await submitContact(values, captchaToken);
       setStatus("success");
       reset();
     } catch (error) {
       setErrorMessage(error instanceof Error ? error.message : "Something went wrong. Please try again.");
       setStatus("error");
     } finally {
+      // A captcha token is single-use: always get a fresh one.
+      captcha.current?.reset();
       submissionInProgress.current = false;
     }
   };
@@ -143,7 +148,14 @@ export function ContactForm({ tone = "light", size = "md", submitLabel = "Submit
         </div>
       </div>
 
-      <Button type="submit" disabled={isSubmitting} className="w-full" size={size === "lg" ? "lg" : "md"}>
+      <TurnstileWidget ref={captcha} onToken={setCaptchaToken} />
+
+      <Button
+        type="submit"
+        disabled={isSubmitting || (!!TURNSTILE_SITE_KEY && !captchaToken)}
+        className="w-full"
+        size={size === "lg" ? "lg" : "md"}
+      >
         {isSubmitting ? "Sending…" : submitLabel}
       </Button>
 
