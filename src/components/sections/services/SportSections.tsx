@@ -138,14 +138,15 @@ export function Keynote({ content = keynoteContent }: { content?: KeynoteContent
     <section className="container-site py-16 md:py-[100px]">
       <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
         <div className="relative flex min-w-0 flex-col gap-8 overflow-hidden">
-          <div className="relative h-[130px] md:h-[190px]">
+          {/* The box is sized from the year's font size, so the digits are never trimmed. */}
+          <div className="relative h-[calc(var(--year)*0.95)] [--year:min(46vw,170px)] md:[--year:240px] lg:[--year:clamp(180px,19vw,270px)]">
             <span
               aria-hidden
-              className="pointer-events-none absolute -top-3 left-0 text-[min(46vw,170px)] leading-none text-[#ededed] select-none [font-family:Impact,var(--font-anton),sans-serif] md:-top-7 md:text-[240px] lg:text-[clamp(180px,19vw,270px)]"
+              className="pointer-events-none absolute top-0 left-0 max-md:inset-x-0 text-[length:var(--year)] leading-none text-[#ededed] select-none [font-family:Impact,var(--font-anton),sans-serif]"
             >
               {watermark}
             </span>
-            <h2 className="heading-lg absolute bottom-2 left-0 text-ink">{title}</h2>
+            <h2 className="heading-lg absolute bottom-2 left-0 max-md:inset-x-0 text-ink">{title}</h2>
           </div>
           <div className="relative aspect-[584/201] overflow-hidden">
             <Image quality={90} src={cities.src} alt={cities.alt} fill sizes="(min-width:1024px) 520px, 100vw" className="object-cover" />

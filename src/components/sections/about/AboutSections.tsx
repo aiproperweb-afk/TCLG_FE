@@ -17,10 +17,10 @@ export type AboutHeroContent = typeof aboutHeroContent;
 
 export function AboutHero({ content = aboutHeroContent }: { content?: AboutHeroContent }) {
   return (
-    <section className="relative isolate flex flex-col overflow-hidden bg-night sm:min-h-[460px] sm:justify-end md:min-h-[576px] min-[1600px]:min-h-[660px]">
-      <Image quality={90} src={content.background.src} alt={content.background.alt} width={1600} height={575} priority sizes="100vw" className="block h-auto w-full object-cover sm:absolute sm:inset-0 sm:-z-20 sm:h-full" />
-      <div className="absolute inset-0 -z-10 bg-black/50 max-sm:hidden" />
-      <div className="mx-auto flex w-full max-w-[1248px] flex-col gap-8 px-4 py-8 max-sm:items-center max-sm:text-center sm:pt-0 sm:pb-14 md:px-6 md:pb-20 lg:pl-[52px]">
+    <section className="relative isolate flex min-h-[460px] items-end overflow-hidden md:min-h-[576px] min-[1600px]:min-h-[660px]">
+      <Image quality={90} src={content.background.src} alt={content.background.alt} fill priority sizes="100vw" className="-z-20 object-cover" />
+      <div className="absolute inset-0 -z-10 bg-black/50" />
+      <div className="mx-auto flex w-full max-w-[1248px] flex-col gap-8 px-4 pb-14 max-sm:items-center max-sm:text-center md:px-6 md:pb-20 lg:pl-[52px]">
         {content.showAudio && <BusinessHeadAudio />}
         <h1 className="heading-xl text-white">{content.title}</h1>
       </div>

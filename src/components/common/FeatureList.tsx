@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 
 type Item = { title: string; description?: string; active?: boolean };
 
-/** Divider list in muted Marcellus type (Figma: "Explore the World…", "Luxury Travel Services"). */
+/** Divider list of headings in Marcellus type (Figma: "Explore the World…", "Luxury Travel Services"). */
 export function FeatureList({ items, className, plain }: { items: Item[]; className?: string; plain?: boolean }) {
   return (
     <ul data-center className={cn("flex flex-col border-t border-line", className)}>
@@ -14,12 +14,11 @@ export function FeatureList({ items, className, plain }: { items: Item[]; classN
               plain
                 ? "font-figtree text-xl font-medium md:text-2xl md:leading-[34px]"
                 : "font-display text-xl leading-snug md:text-[28px] md:leading-[34px]",
-              item.active ? "text-plum" : "text-muted max-md:text-plum",
+              "text-plum",
             )}
           >
             {item.title}
           </p>
-          {item.description && <p className="mt-2.5 text-base text-[#211e23] max-md:hidden md:text-lg">{item.description}</p>}
         </li>
       ))}
     </ul>

@@ -233,4 +233,6 @@ main a:hover > img, main a:hover img { transition: scale 0.7s var(--ease-out-exp
 }
 
 /* Nothing may push the page sideways (zoom and slide animations reach past the edge). */
-#main, footer { overflow-x: clip; }
+#main { overflow-x: clip; }
+/* The footer's last line slides up as it appears; unclipped, it lengthened the page and showed a white strip. */
+footer { overflow: clip; }

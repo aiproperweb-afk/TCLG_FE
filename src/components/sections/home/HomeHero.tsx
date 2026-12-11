@@ -137,23 +137,22 @@ function Slide({
       aria-label={`${position + 1} of ${count}`}
       aria-hidden={!active}
       inert={!active}
-      className={cn("relative isolate flex w-full flex-col bg-night [grid-area:1/1] sm:min-h-[520px] sm:justify-end sm:bg-transparent md:min-h-[572px] min-[1600px]:min-h-[660px]", motion)}
+      className={cn("relative isolate flex min-h-[430px] w-full items-end [grid-area:1/1] min-[360px]:min-h-[480px] sm:min-h-[520px] md:min-h-[572px] min-[1600px]:min-h-[660px]", motion)}
     >
       <Image
         src={background.src}
         alt={background.alt}
-        width={2000}
-        height={781}
+        fill
         // Later slides are off-screen at first; load them up front so sliding never shows a blank frame.
         priority={position === 0}
         loading={position === 0 ? undefined : "eager"}
         sizes="(max-width: 768px) 340vw, 100vw"
         quality={90}
-        className="block h-auto w-full object-cover sm:absolute sm:inset-0 sm:-z-20 sm:h-full"
+        className="-z-20 object-cover"
       />
       {/* Shade only behind the text, so artwork baked into the upper part of the image stays bright. */}
-      <div className="absolute inset-x-0 bottom-0 -z-10 hidden h-3/4 sm:block bg-gradient-to-t from-black/80 to-transparent" />
-      <div className="mx-auto flex w-full max-w-[943px] flex-col items-center px-5 pt-5 pb-[72px] sm:pt-24 md:px-8 md:pb-24 lg:px-4 lg:pb-20">
+      <div className="absolute inset-x-0 bottom-0 -z-10 h-3/4 bg-gradient-to-t from-black/80 to-transparent" />
+      <div className="mx-auto flex w-full max-w-[943px] flex-col items-center px-5 pt-24 pb-[72px] md:px-8 md:pb-24 lg:px-4 lg:pb-20">
         <div className="flex w-full flex-col gap-2.5 text-white">
           {eyebrow && <p className="font-sans text-base font-bold uppercase md:text-xl">{eyebrow}</p>}
           <Heading className="font-display text-3xl leading-tight tracking-[-0.9px] sm:text-4xl md:text-[56px] md:leading-[64px]">

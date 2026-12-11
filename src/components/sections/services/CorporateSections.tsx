@@ -89,7 +89,7 @@ export function KeyObjectives({ content = keyObjectivesContent }: { content?: Ke
           const Icon = iconFor(icon);
           return (
             <article key={i} className="flex flex-col gap-5 rounded-[12px] bg-mist px-7 py-8 lg:px-9 lg:py-10">
-              <span className="grid size-[72px] place-items-center rounded-[12px] bg-brand text-white">
+              <span className="grid size-[72px] place-items-center rounded-[12px] bg-brand text-white max-md:self-center">
                 <Icon className="size-8" />
               </span>
               <h3 className="font-display text-[28px] leading-[34px] text-ink">{title}</h3>
@@ -158,7 +158,7 @@ export function WhyUs({ content = whyUsContent }: { content?: WhyUsContent }) {
             const Icon = iconFor(icon);
             return (
               <article key={i} className="flex flex-col gap-[18px] rounded-[12px] border border-white/[0.12] bg-white/[0.12] px-7 py-8 lg:px-8 lg:py-9">
-                <span className="grid size-16 place-items-center rounded-full border-[1.5px] border-brand text-brand">
+                <span className="grid size-16 place-items-center rounded-full border-[1.5px] border-brand text-brand max-md:self-center">
                   <Icon className="size-7" />
                 </span>
                 <h3 className="font-display text-[28px] leading-[34px]">{itemTitle}</h3>
@@ -226,11 +226,11 @@ export function BusinessModel({ content = businessModelContent }: { content?: Bu
             const Icon = iconFor(icon);
             return (
               <article key={i} className="flex flex-col gap-[18px] rounded-[12px] bg-white px-7 py-8 lg:px-8 lg:py-9">
-                <div className="flex items-start justify-between">
+                <div className="flex items-start justify-between max-md:relative max-md:w-full max-md:justify-center">
                   <span className="grid size-16 place-items-center rounded-[12px] bg-brand text-white">
                     <Icon className="size-7" />
                   </span>
-                  <span className="font-figtree text-5xl font-semibold text-brand/35">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="font-figtree text-5xl font-semibold text-brand/35 max-md:absolute max-md:top-0 max-md:left-0">{String(i + 1).padStart(2, "0")}</span>
                 </div>
                 <h3 className="font-display text-[28px] leading-[34px] text-ink">{title}</h3>
                 <p className="font-figtree text-lg font-light leading-[1.55] text-ink">{text}</p>

@@ -30,7 +30,7 @@ export function ImageTitleGrid({
             <div className="flex flex-col gap-1">
               <h3 className="font-display text-2xl leading-[34px] text-ink md:text-[28px]">{item.title}</h3>
               {item.description && (
-                <p className="flex items-center gap-1.5 text-sm text-ink">
+                <p className="flex items-center gap-1.5 text-sm text-ink max-md:justify-center">
                   {showPin && <MapPin className="size-3.5 fill-ink text-white" />}
                   {item.description}
                 </p>
