@@ -28,7 +28,7 @@ export function thankYouEmail(v: ContactFormValues) {
    <td><img src="${site}/images/brand/logo.webp" alt="TCLG" width="110" style="display:block;border:0"></td>
    <td align="right" style="font:bold 10px ${BODY};letter-spacing:1.5px;color:#333">EVENTS · SPORTS · TRAVEL</td>
   </tr></table></td></tr>
- <tr><td align="center" style="background:#4b0f66;background-image:linear-gradient(180deg,#5a1479,#3a0a52);padding:34px 24px 30px">
+ <tr><td align="center" bgcolor="#4b0f66" background="${site}/images/email/thank-you-confetti.jpeg" style="background-color:#4b0f66;background-image:url('${site}/images/email/thank-you-confetti.jpeg');background-position:center;background-repeat:no-repeat;background-size:cover;padding:34px 24px 30px">
   <div style="width:46px;height:46px;line-height:46px;border-radius:50%;background:${GREEN};color:#fff;font:bold 24px ${BODY};text-align:center;margin:0 auto 14px">&#10003;</div>
   <h1 style="margin:0 0 10px;font:normal 28px ${HEAD};color:#fff">Thank You for Contacting Us</h1>
   <p style="margin:0;font:12px ${BODY};color:#e6d9ee">Your message has reached the TCLG team.</p></td></tr>
