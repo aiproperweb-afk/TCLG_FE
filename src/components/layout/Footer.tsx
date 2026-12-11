@@ -58,7 +58,7 @@ export function Footer({ content = footerContent }: { content?: FooterContent })
                 {c.phones.map((p, i) => (
                   <span key={i}>
                     {i > 0 && " / "}
-                    <a href={`tel:${p.replace(/[^+\d]/g, "")}`} className="hover:text-brand">
+                    <a href={`tel:${p.replace(/[^+\d]/g, "")}`} className="whitespace-nowrap hover:text-brand">
                       {p}
                     </a>
                   </span>

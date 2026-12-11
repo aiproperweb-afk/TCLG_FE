@@ -1,6 +1,24 @@
 @import "tailwindcss";
 @import "../styles/cms/tokens.css";
 
+/* Hover works wherever a mouse or trackpad exists, including touch-screen laptops whose
+   browser reports touch as the main input (Tailwind's own variant would switch hover off). */
+@custom-variant hover {
+  @media (any-hover: hover) {
+    &:hover {
+      @slot;
+    }
+  }
+}
+
+/* Card details collapse until hover: with any mouse, and on every laptop-width screen (so a
+   browser's responsive mode, which reports no mouse, still behaves like a laptop). */
+@custom-variant can-reveal {
+  @media (any-hover: hover), (min-width: 1024px) {
+    @slot;
+  }
+}
+
 /* Design tokens extracted from the TCLG Figma file */
 @theme static {
   --color-brand: #63ab45;
@@ -67,7 +85,7 @@ body {
   }
   .heading-xl {
     font-family: var(--font-display);
-    font-size: clamp(2.25rem, 4.5vw, 4rem);
+    font-size: clamp(2rem, 4.5vw, 4rem);
     line-height: 1.15;
   }
   .heading-lg {
@@ -86,6 +104,14 @@ body {
   .no-scrollbar::-webkit-scrollbar {
     display: none;
   }
+}
+
+/* Very large monitors: scale the public site up so it does not sit as a narrow strip. */
+@media (min-width: 2400px) {
+  html:has(#main) { zoom: 1.35; }
+}
+@media (min-width: 3400px) {
+  html:has(#main) { zoom: 1.9; }
 }
 
 /* ───────────────────────── Motion system ───────────────────────── */
@@ -157,7 +183,7 @@ main a:hover > img, main a:hover img { transition: scale 0.7s var(--ease-out-exp
   background: radial-gradient(circle at 50% 40%, #ffffff 0%, #f3f1ef 100%);
   transition: opacity 0.6s ease, visibility 0.6s ease, transform 0.9s var(--ease-out-expo);
 }
-.splash.splash-out { opacity: 0; visibility: hidden; transform: translateY(-6%) scale(1.04); pointer-events: none; }
+.splash.splash-out { opacity: 0; visibility: hidden; transform: translateY(-6%); pointer-events: none; }
 .splash-inner { display: flex; flex-direction: column; align-items: center; gap: 28px; }
 .splash-logo { position: relative; display: grid; place-items: center; width: 190px; height: 190px; }
 .splash-logo img { width: 120px; height: auto; animation: splash-pop 1.1s var(--ease-out-expo) both, splash-float 2.4s ease-in-out 1.1s infinite; }
@@ -184,3 +210,27 @@ main a:hover > img, main a:hover img { transition: scale 0.7s var(--ease-out-exp
   .hero-in-right, .hero-in-left, .hero-out-left, .hero-out-right { animation-duration: 0.01ms; }
   html { scroll-behavior: auto; }
 }
+
+/* Phones: a smaller type scale, so text fits better. */
+@media (max-width: 639px) {
+  :root {
+    --text-lg: 1rem;
+    --text-xl: 1.0625rem;
+    --text-2xl: 1.25rem;
+    --text-3xl: 1.5rem;
+    --text-4xl: 1.875rem;
+  }
+  #main .heading-xl { font-size: 1.75rem; }
+  #main .heading-lg { font-size: 1.625rem; }
+}
+
+/* Phones: sections and the footer are centred. Forms and bulleted or ruled lists stay left-aligned. */
+@media (max-width: 767px) {
+  #main, footer { text-align: center; }
+  #main :is(form, ul:not([data-center]), details) { text-align: left; }
+  #main :is(.self-start, .items-start:not(ul, li, a)), footer .items-start { align-self: center; align-items: center; }
+  footer p, #main :is(h2, p).max-w-\[300px\] { margin-inline: auto; }
+}
+
+/* Nothing may push the page sideways (zoom and slide animations reach past the edge). */
+#main, footer { overflow-x: clip; }

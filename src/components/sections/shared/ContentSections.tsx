@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Fragment } from "react";
 import { ContactForm } from "@/components/common/ContactForm";
 import { ButtonLink } from "@/components/ui/Button";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -167,6 +168,15 @@ export function Testimonials({ content = testimonialsContent }: { content?: Test
 
 const tel = (phone: string) => `tel:${phone.replace(/[^+\d]/g, "")}`;
 
+/** Keeps each of several " / " separated numbers on one line. */
+const phoneNumbers = (value: string) =>
+  value.split(" / ").map((number, i) => (
+    <Fragment key={i}>
+      {i > 0 && " / "}
+      <span className="inline-block whitespace-nowrap">{number}</span>
+    </Fragment>
+  ));
+
 export const contactPanelContent = {
   title: "Contact Us!",
   text: "Let’s turn your ideas into memorable experiences. Get in touch with our team to discuss your event, travel, or sporting requirements.",
@@ -205,7 +215,7 @@ export function ContactPanel({ content = contactPanelContent }: { content?: Cont
                   </p>
                   {href ? (
                     <a href={href} className="font-figtree text-lg font-semibold whitespace-pre-wrap text-[#211e23] hover:text-brand">
-                      {value}
+                      {href.startsWith("tel:") ? phoneNumbers(value) : value}
                     </a>
                   ) : (
                     <p className="font-figtree text-lg font-semibold whitespace-pre-wrap text-[#211e23]">{value}</p>

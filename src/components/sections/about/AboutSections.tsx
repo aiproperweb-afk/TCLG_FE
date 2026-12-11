@@ -17,10 +17,10 @@ export type AboutHeroContent = typeof aboutHeroContent;
 
 export function AboutHero({ content = aboutHeroContent }: { content?: AboutHeroContent }) {
   return (
-    <section className="relative isolate flex min-h-[460px] items-end md:min-h-[576px]">
-      <Image quality={90} src={content.background.src} alt={content.background.alt} fill priority sizes="100vw" className="-z-20 object-cover" />
-      <div className="absolute inset-0 -z-10 bg-black/50" />
-      <div className="mx-auto flex w-full max-w-[1248px] flex-col gap-8 px-4 pb-14 md:px-6 md:pb-20 lg:pl-[52px]">
+    <section className="relative isolate flex flex-col overflow-hidden bg-night sm:min-h-[460px] sm:justify-end md:min-h-[576px] min-[1600px]:min-h-[660px]">
+      <Image quality={90} src={content.background.src} alt={content.background.alt} width={1600} height={575} priority sizes="100vw" className="block h-auto w-full object-cover sm:absolute sm:inset-0 sm:-z-20 sm:h-full" />
+      <div className="absolute inset-0 -z-10 bg-black/50 max-sm:hidden" />
+      <div className="mx-auto flex w-full max-w-[1248px] flex-col gap-8 px-4 py-8 max-sm:items-center max-sm:text-center sm:pt-0 sm:pb-14 md:px-6 md:pb-20 lg:pl-[52px]">
         {content.showAudio && <BusinessHeadAudio />}
         <h1 className="heading-xl text-white">{content.title}</h1>
       </div>
@@ -37,7 +37,7 @@ export const aboutIntroContent = {
   cta: { label: "Contact Us Now!", href: ROUTES.contact as string },
   image: { src: "/images/about/video-poster.webp", alt: "Audience at a TCLG concert" },
   /** An https:// link to an .mp4 file, or a file under /videos/. */
-  videoUrl: "/videos/tclg-event-management.mp4",
+  videoUrl: "/videos/tclg-about.mp4",
 };
 
 export type AboutIntroContent = typeof aboutIntroContent;
@@ -94,7 +94,7 @@ export function WhyChooseUs({ content = whyChooseUsContent }: { content?: WhyCho
         {content.description && (
           <p className="mx-auto mt-6 max-w-[1104px] text-lg text-white/80 md:text-xl md:leading-[30px]">{content.description}</p>
         )}
-        <ul className="mt-12 grid grid-cols-2 gap-8 sm:grid-cols-3 lg:grid-cols-6">
+        <ul data-center className="mt-12 grid grid-cols-2 gap-8 sm:grid-cols-3 lg:grid-cols-6">
           {content.items.map(({ label, icon }, i) => {
             const Icon = iconFor(icon);
             return (

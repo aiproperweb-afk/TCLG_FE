@@ -28,6 +28,21 @@ export function Navbar({ content = headerContent }: { content?: HeaderContent })
     setMobileOpen(false);
   }, [pathname]);
 
+  // While the phone menu is open only the menu scrolls, not the page behind it.
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const root = document.documentElement;
+    root.style.overflow = "hidden";
+    // Widening to a laptop layout hides the menu, so release the page too.
+    const wide = matchMedia("(min-width: 1024px)");
+    const close = () => wide.matches && setMobileOpen(false);
+    wide.addEventListener("change", close);
+    return () => {
+      root.style.overflow = "";
+      wide.removeEventListener("change", close);
+    };
+  }, [mobileOpen]);
+
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
@@ -74,7 +89,8 @@ export function Navbar({ content = headerContent }: { content?: HeaderContent })
                 </NavLink>
               </li>
             )}
-            <li className="relative" onMouseEnter={openMega} onMouseLeave={closeMega}>
+            {/* Full header height so the pointer never crosses a gap; not `relative`, so the menu centres on the header. */}
+            <li className="flex h-[75px] items-center" onMouseEnter={openMega} onMouseLeave={closeMega}>
               <button
                 type="button"
                 aria-expanded={megaOpen}
@@ -126,7 +142,7 @@ export function Navbar({ content = headerContent }: { content?: HeaderContent })
       <div
         className={cn(
           "overflow-hidden border-t border-black/5 bg-white transition-[max-height] duration-300 lg:hidden",
-          mobileOpen ? "max-h-[calc(100dvh-75px)] overflow-y-auto" : "max-h-0",
+          mobileOpen ? "max-h-[calc(100dvh-75px)] overflow-y-auto overscroll-contain" : "max-h-0",
         )}
       >
         <ul className="flex flex-col px-4 py-3 font-figtree text-base font-medium text-ink">
@@ -166,6 +182,13 @@ export function Navbar({ content = headerContent }: { content?: HeaderContent })
               </Link>
             </li>
           ))}
+          {content.menuCta.label && !links.some((l) => l.href === content.menuCta.href) && (
+            <li>
+              <Link href={content.menuCta.href} className="block py-3">
+                {content.menuCta.label}
+              </Link>
+            </li>
+          )}
           <li className="mt-2 border-t border-black/5 pt-4">
             <a href={telHref(inquiry.phone)} className="flex items-center gap-2">
               <Image src="/icons/phone-call.svg" alt="" width={24} height={24} />

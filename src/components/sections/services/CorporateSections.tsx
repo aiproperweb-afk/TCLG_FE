@@ -84,7 +84,7 @@ export function KeyObjectives({ content = keyObjectivesContent }: { content?: Ke
         title={<span className="text-ink">{content.title}</span>}
         className="mb-10 md:mb-14"
       />
-      <div className="grid gap-6 md:grid-cols-3">
+      <div className="grid gap-6 lg:grid-cols-3">
         {content.items.map(({ title, text, icon }, i) => {
           const Icon = iconFor(icon);
           return (
@@ -221,7 +221,7 @@ export function BusinessModel({ content = businessModelContent }: { content?: Bu
           descriptionClassName={`${intro} text-ink`}
           className="mb-10 md:mb-14"
         />
-        <div className="grid gap-6 md:grid-cols-3">
+        <div className="grid gap-6 lg:grid-cols-3">
           {content.items.map(({ title, text, icon }, i) => {
             const Icon = iconFor(icon);
             return (

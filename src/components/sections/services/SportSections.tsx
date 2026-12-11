@@ -141,7 +141,7 @@ export function Keynote({ content = keynoteContent }: { content?: KeynoteContent
           <div className="relative h-[130px] md:h-[190px]">
             <span
               aria-hidden
-              className="pointer-events-none absolute -top-3 left-0 text-[170px] leading-none text-[#ededed] select-none [font-family:Impact,var(--font-anton),sans-serif] md:-top-7 md:text-[270px]"
+              className="pointer-events-none absolute -top-3 left-0 text-[min(46vw,170px)] leading-none text-[#ededed] select-none [font-family:Impact,var(--font-anton),sans-serif] md:-top-7 md:text-[240px] lg:text-[clamp(180px,19vw,270px)]"
             >
               {watermark}
             </span>

@@ -49,7 +49,7 @@ export function DarkPanel({ title, subtitle, bullets, image, cta, className, chi
             </ButtonLink>
           )}
         </div>
-        <div className="relative aspect-[622/692] w-full overflow-hidden rounded-[24px]">
+        <div className="relative aspect-[622/692] w-full overflow-hidden rounded-[24px] sm:aspect-[4/3] lg:aspect-[622/692]">
           <Image quality={90} src={image.src} alt={image.alt} fill sizes="(min-width:1024px) 1050px, 170vw" className="object-cover" />
         </div>
       </div>

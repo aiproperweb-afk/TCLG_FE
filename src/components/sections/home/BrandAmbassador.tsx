@@ -19,7 +19,7 @@ export function BrandAmbassador({ content = brandAmbassadorContent }: { content?
   const { title, subtitle, description, cta, ambassadors } = content;
   return (
     <section className="container-wide py-12 md:py-20">
-      <div className="relative grid gap-10 overflow-hidden rounded-[24px] bg-night p-6 text-white md:p-12 lg:grid-cols-[497px_1fr] lg:items-center lg:gap-14 lg:py-[90px] lg:pr-12 lg:pl-[63px]">
+      <div className="relative grid gap-10 overflow-hidden rounded-[24px] bg-night p-6 text-white md:p-12 lg:grid-cols-2 lg:items-center lg:gap-14 lg:py-[90px] lg:pr-12 lg:pl-[63px] xl:grid-cols-[497px_1fr]">
         <div
           aria-hidden
           className="pointer-events-none absolute bottom-0 left-[17%] h-1/2 w-[27%] bg-[radial-gradient(rgba(255,255,255,0.08)_1px,transparent_1px)] [background-size:10px_10px]"
@@ -43,7 +43,7 @@ export function BrandAmbassador({ content = brandAmbassadorContent }: { content?
               <div className="relative aspect-[314/604] overflow-hidden rounded-[9px]">
                 <Image quality={90} src={a.image.src} alt={a.image.alt} fill sizes="(min-width:1024px) 420px, 90vw" className="object-cover" />
                 <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black to-transparent" />
-                <span className="absolute bottom-[14%] left-1/2 -translate-x-1/2 rounded-full bg-white/20 px-7 py-3.5 font-display text-lg whitespace-nowrap backdrop-blur-sm md:text-[20px]">
+                <span className="absolute bottom-[14%] left-1/2 -translate-x-1/2 rounded-full bg-white/20 px-4 py-2.5 font-display text-base whitespace-nowrap backdrop-blur-sm sm:text-lg xl:px-7 xl:py-3.5 xl:text-[20px]">
                   {a.title}
                 </span>
               </div>

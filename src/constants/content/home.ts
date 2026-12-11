@@ -7,14 +7,26 @@ export const ACHIEVEMENTS = [
   { value: "16+", label: "Countries Served" },
 ];
 
-export const SPORTS_TRAVEL_ITEMS = [
-  "Match Tickets",
-  "Premium VIP Matchday Hospitality",
-  "Pitch side Visits",
-  "Playing at Stadiums",
-  "Soccer Camps",
-  "Stadium Tours",
-];
+/** Hover lists of the core-service cards, keyed by card link (as published on the live site). */
+export const CORE_SERVICE_DETAILS: Record<string, string[]> = {
+  [ROUTES.services.corporateEvents]: [
+    "Complete Event Solution & Management by professional team",
+    "A1 Event Production",
+    "Artist Management",
+  ],
+  [ROUTES.services.miceTravel]: [
+    "Complete Solution for MICE Corporate Group",
+    "Land Package for MICE Group all over India and abroad",
+    "Air Tickets for the group",
+    "Grand Corporate Event (Specialist for ADC Events globally)",
+    "Complete Travel & Leisure Solutions for MICE Groups",
+  ],
+  [ROUTES.services.sports]: ["Match Package", "Hospitality Box Experience", "Stadium Tour"],
+  [ROUTES.services.destinationWedding]: ["Dubai", "Bangkok", "Pattaya", "Phuket"],
+  [ROUTES.services.luxuryTravel]: ["Sri Lanka", "Thailand", "Singapore", "Dubai", "Australia", "London"],
+  [ROUTES.services.concerts]: ["Pan-India Services"],
+  [ROUTES.contact]: ["Cricketers", "Footballers", "Bollywood Stars"],
+};
 
 type ServiceTile = MediaCard & { href: string; span: "half" | "third" };
 

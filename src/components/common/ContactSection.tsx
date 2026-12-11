@@ -33,7 +33,7 @@ export function ContactSection({ variant, className, content }: Props) {
 
   return (
     <section className={cn("container-wide py-12 md:py-20", className)} aria-label={data.title}>
-      <div className={cn("relative overflow-hidden", dark && "rounded-[24px] bg-night px-5 py-10 md:px-[62px] md:py-[100px]")}>
+      <div className={cn("relative overflow-hidden", dark && "rounded-[24px] bg-night px-4 py-10 sm:px-5 md:px-8 md:py-16 lg:px-[62px] lg:py-[100px]")}>
         {dark && (
           <>
             {data.background.src && (
@@ -43,15 +43,15 @@ export function ContactSection({ variant, className, content }: Props) {
           </>
         )}
 
-        <div className="relative grid items-center gap-10 lg:grid-cols-[minmax(0,681px)_minmax(0,555px)] lg:justify-between">
+        <div className="relative grid items-center gap-10 lg:items-stretch lg:grid-cols-[minmax(0,681px)_minmax(0,555px)] lg:justify-between">
           <div className="hidden grid-cols-[315fr_340fr] gap-5 sm:grid">
             {first && (
-              <div className="relative aspect-[315/578] overflow-hidden rounded-[22px]">
+              <div className="relative aspect-[315/400] overflow-hidden lg:aspect-auto lg:min-h-[578px] rounded-[22px]">
                 <Image quality={90} src={first.src} alt={first.alt} fill sizes="(min-width:1024px) 900px, 100vw" className="object-cover" />
               </div>
             )}
             {second && (
-              <div className="relative aspect-[340/578] overflow-hidden rounded-[22px]">
+              <div className="relative aspect-[340/400] overflow-hidden lg:aspect-auto lg:min-h-[578px] rounded-[22px]">
                 <Image quality={90} src={second.src} alt={second.alt} fill sizes="(min-width:1024px) 900px, 100vw" className="object-cover" />
               </div>
             )}

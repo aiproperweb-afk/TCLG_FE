@@ -138,7 +138,6 @@ export const WEDDING = {
     {
       title: "Engagement & Pre-Wedding Events",
       description: "Sangeet, cocktail nights, haldi, mehendi, & theme-based functions.",
-      active: true,
     },
     { title: "Corporate Events" },
     { title: "Social Events" },
