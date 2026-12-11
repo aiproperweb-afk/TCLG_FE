@@ -5,6 +5,42 @@ import { contactSchema } from "@/schemas/contact.schema";
 
 export const runtime = "nodejs";
 
+type Mail = { to: string; replyTo?: string; subject: string; html: string; text: string };
+type Sender = (mail: Mail) => Promise<void>;
+
+/** Resend (RESEND_API_KEY) is preferred; SMTP (SMTP_HOST/USER/PASS) is the fallback. */
+function createSender(): Sender | null {
+  const { RESEND_API_KEY, RESEND_FROM, SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, MAIL_FROM } = process.env;
+
+  if (RESEND_API_KEY) {
+    const from = RESEND_FROM ?? MAIL_FROM ?? "TCLG Event & Sport Management <onboarding@resend.dev>";
+    return async ({ to, replyTo, subject, html, text }) => {
+      const res = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: { Authorization: `Bearer ${RESEND_API_KEY}`, "Content-Type": "application/json" },
+        body: JSON.stringify({ from, to: [to], reply_to: replyTo, subject, html, text }),
+      });
+      if (!res.ok) throw new Error(`Resend ${res.status}: ${await res.text()}`);
+    };
+  }
+
+  if (SMTP_HOST && SMTP_USER && SMTP_PASS) {
+    const port = Number(SMTP_PORT ?? 465);
+    const transport = nodemailer.createTransport({
+      host: SMTP_HOST,
+      port,
+      secure: port === 465,
+      auth: { user: SMTP_USER, pass: SMTP_PASS },
+    });
+    const from = MAIL_FROM ?? `TCLG Event & Sport Management <${SMTP_USER}>`;
+    return async (mail) => {
+      await transport.sendMail({ from, ...mail });
+    };
+  }
+
+  return null;
+}
+
 export async function POST(request: Request) {
   const body = await request.json().catch(() => null);
   const parsed = contactSchema.safeParse({
@@ -21,29 +57,21 @@ export async function POST(request: Request) {
   // Honeypot filled in => a bot; pretend success.
   if (parsed.data.website) return NextResponse.json({ ok: true });
 
-  const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, CONTACT_TO, MAIL_FROM } = process.env;
-  if (!SMTP_HOST || !SMTP_USER || !SMTP_PASS) {
-    console.error("Contact form: SMTP_HOST / SMTP_USER / SMTP_PASS are not set");
+  const send = createSender();
+  if (!send) {
+    console.error("Contact form: set RESEND_API_KEY, or SMTP_HOST / SMTP_USER / SMTP_PASS");
     return NextResponse.json({ message: "Email is not configured. Please call us instead." }, { status: 500 });
   }
 
-  const port = Number(SMTP_PORT ?? 465);
-  const transport = nodemailer.createTransport({
-    host: SMTP_HOST,
-    port,
-    secure: port === 465,
-    auth: { user: SMTP_USER, pass: SMTP_PASS },
-  });
-  const from = MAIL_FROM ?? `TCLG Event & Sport Management <${SMTP_USER}>`;
+  const notifyTo = process.env.CONTACT_EMAIL ?? process.env.CONTACT_TO ?? process.env.SMTP_USER;
+  if (!notifyTo) {
+    console.error("Contact form: CONTACT_EMAIL is not set");
+    return NextResponse.json({ message: "Email is not configured. Please call us instead." }, { status: 500 });
+  }
 
   try {
     // Team notification first: if this fails the enquiry would be lost, so surface the error.
-    await transport.sendMail({
-      from,
-      to: CONTACT_TO ?? SMTP_USER,
-      replyTo: parsed.data.email,
-      ...enquiryNotification(parsed.data),
-    });
+    await send({ to: notifyTo, replyTo: parsed.data.email, ...enquiryNotification(parsed.data) });
   } catch (error) {
     console.error("Contact form: team notification failed", error);
     return NextResponse.json({ message: "We couldn't send your enquiry. Please try again." }, { status: 502 });
@@ -51,7 +79,7 @@ export async function POST(request: Request) {
 
   // The customer's thank-you is best-effort; the enquiry already reached the team.
   try {
-    await transport.sendMail({ from, to: parsed.data.email, ...thankYouEmail(parsed.data) });
+    await send({ to: parsed.data.email, ...thankYouEmail(parsed.data) });
   } catch (error) {
     console.error("Contact form: thank-you email failed", error);
   }
