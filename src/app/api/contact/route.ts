@@ -13,7 +13,14 @@ function createSender(): Sender | null {
   const { RESEND_API_KEY, RESEND_FROM, SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, MAIL_FROM } = process.env;
 
   if (RESEND_API_KEY) {
-    const from = RESEND_FROM ?? MAIL_FROM ?? "TCLG Event & Sport Management <onboarding@resend.dev>";
+    const fallback = "TCLG Event & Sport Management <onboarding@resend.dev>";
+    const wanted = RESEND_FROM ?? MAIL_FROM;
+    // Resend only sends from verified domains; free-mail senders (gmail etc.) are always rejected with 403.
+    const freeMail = /@(gmail|googlemail|yahoo|outlook|hotmail|live|icloud|rediffmail)\./i;
+    if (wanted && freeMail.test(wanted)) {
+      console.error(`Contact form: sender "${wanted}" is a free-mail address Resend cannot send from; using onboarding@resend.dev`);
+    }
+    const from = wanted && !freeMail.test(wanted) ? wanted : fallback;
     return async ({ to, replyTo, subject, html, text }) => {
       const res = await fetch("https://api.resend.com/emails", {
         method: "POST",
