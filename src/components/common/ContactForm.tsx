@@ -9,7 +9,7 @@ import { SERVICE_OPTIONS } from "@/constants/navigation";
 import { cn } from "@/lib/utils";
 import { contactSchema, type ContactFormValues } from "@/schemas/contact.schema";
 import { submitContact } from "@/services/contact.service";
-import { TURNSTILE_SITE_KEY, TurnstileWidget, type TurnstileHandle } from "./TurnstileWidget";
+import { CaptchaField, type CaptchaHandle, type CaptchaValue } from "./CaptchaField";
 
 type Props = {
   tone?: "dark" | "light";
@@ -21,8 +21,8 @@ type Props = {
 export function ContactForm({ tone = "light", size = "md", submitLabel = "Submit Enquiry", className }: Props) {
   const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState("Something went wrong. Please try again.");
-  const [captchaToken, setCaptchaToken] = useState<string | null>(null);
-  const captcha = useRef<TurnstileHandle>(null);
+  const [captchaValue, setCaptchaValue] = useState<CaptchaValue>({ token: "", answer: "" });
+  const captcha = useRef<CaptchaHandle>(null);
   const submissionInProgress = useRef(false);
   const {
     register,
@@ -39,14 +39,14 @@ export function ContactForm({ tone = "light", size = "md", submitLabel = "Submit
     submissionInProgress.current = true;
     setStatus("idle");
     try {
-      await submitContact(values, captchaToken);
+      await submitContact(values, captchaValue);
       setStatus("success");
       reset();
     } catch (error) {
       setErrorMessage(error instanceof Error ? error.message : "Something went wrong. Please try again.");
       setStatus("error");
     } finally {
-      // A captcha token is single-use: always get a fresh one.
+      // A captcha challenge is single-use: always get a fresh one.
       captcha.current?.reset();
       submissionInProgress.current = false;
     }
@@ -148,11 +148,11 @@ export function ContactForm({ tone = "light", size = "md", submitLabel = "Submit
         </div>
       </div>
 
-      <TurnstileWidget ref={captcha} onToken={setCaptchaToken} />
+      <CaptchaField ref={captcha} onChange={setCaptchaValue} inputClassName={field} labelClassName={label} />
 
       <Button
         type="submit"
-        disabled={isSubmitting || (!!TURNSTILE_SITE_KEY && !captchaToken)}
+        disabled={isSubmitting || !captchaValue.token || captchaValue.answer.trim().length < 5}
         className="w-full"
         size={size === "lg" ? "lg" : "md"}
       >

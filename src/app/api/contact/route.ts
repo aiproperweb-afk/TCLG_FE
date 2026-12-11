@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
+import { verifyCaptcha } from "@/lib/captcha";
 import { enquiryNotification, thankYouEmail } from "@/lib/email/contactEmails";
 import { contactSchema } from "@/schemas/contact.schema";
 
@@ -48,24 +49,6 @@ function createSender(): Sender | null {
   return null;
 }
 
-async function verifyCaptcha(secret: string, token: string, request: Request): Promise<boolean> {
-  try {
-    const form = new URLSearchParams({ secret, response: token });
-    const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
-    if (ip) form.set("remoteip", ip);
-    const res = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
-      method: "POST",
-      body: form,
-      signal: AbortSignal.timeout(8000),
-    });
-    const data = (await res.json()) as { success?: boolean };
-    return data.success === true;
-  } catch (error) {
-    console.error("Contact form: captcha verification failed", error);
-    return false;
-  }
-}
-
 export async function POST(request: Request) {
   const body = await request.json().catch(() => null);
   const parsed = contactSchema.safeParse({
@@ -82,16 +65,12 @@ export async function POST(request: Request) {
   // Honeypot filled in => a bot; pretend success.
   if (parsed.data.website) return NextResponse.json({ ok: true });
 
-  // Captcha (Cloudflare Turnstile). Enforced whenever TURNSTILE_SECRET_KEY is set.
-  const secret = process.env.TURNSTILE_SECRET_KEY;
-  if (secret) {
-    const token = typeof body?.captchaToken === "string" ? body.captchaToken : "";
-    const ok = token && (await verifyCaptcha(secret, token, request));
-    if (!ok) {
-      return NextResponse.json({ message: "Please complete the captcha and try again." }, { status: 400 });
-    }
-  } else {
-    console.warn("Contact form: TURNSTILE_SECRET_KEY is not set; captcha is not enforced");
+  // Self-hosted captcha: always enforced.
+  if (!verifyCaptcha(body?.captchaToken, body?.captchaAnswer)) {
+    return NextResponse.json(
+      { message: "The security check was incorrect or expired. Please try the new one." },
+      { status: 400 },
+    );
   }
 
   const send = createSender();
