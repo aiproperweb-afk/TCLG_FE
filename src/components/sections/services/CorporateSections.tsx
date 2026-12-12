@@ -226,11 +226,11 @@ export function BusinessModel({ content = businessModelContent }: { content?: Bu
             const Icon = iconFor(icon);
             return (
               <article key={i} className="flex flex-col gap-[18px] rounded-[12px] bg-white px-7 py-8 lg:px-8 lg:py-9">
-                <div className="flex items-start justify-between max-md:relative max-md:w-full max-md:justify-center">
+                <div className="flex items-start justify-between max-md:w-full max-md:justify-center">
                   <span className="grid size-16 place-items-center rounded-[12px] bg-brand text-white">
                     <Icon className="size-7" />
                   </span>
-                  <span className="font-figtree text-5xl font-semibold text-brand/35 max-md:absolute max-md:top-0 max-md:left-0">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="font-figtree text-5xl font-semibold text-brand/35 max-md:hidden">{String(i + 1).padStart(2, "0")}</span>
                 </div>
                 <h3 className="font-display text-[28px] leading-[34px] text-ink">{title}</h3>
                 <p className="font-figtree text-lg font-light leading-[1.55] text-ink">{text}</p>
